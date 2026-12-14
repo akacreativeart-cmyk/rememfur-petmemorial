@@ -23,6 +23,7 @@ export type Database = {
           page_path: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -49,6 +50,7 @@ export type Database = {
           note: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -75,6 +77,7 @@ export type Database = {
           memorial_id: string
           message: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -116,6 +119,7 @@ export type Database = {
           follower_id: string
           following_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           follower_id: string
@@ -138,6 +142,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -181,6 +186,7 @@ export type Database = {
           item_name: string
           section: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -209,6 +215,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           claimant_id: string
           created_at?: string
@@ -252,6 +259,7 @@ export type Database = {
           memorial_id: string
           message: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           flower?: string
@@ -297,6 +305,7 @@ export type Database = {
           image_url: string
           memorial_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -346,6 +355,7 @@ export type Database = {
           transformed_image_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approx_age?: string | null
           birth_date?: string | null
@@ -416,6 +426,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -456,6 +467,7 @@ export type Database = {
           position: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -489,6 +501,7 @@ export type Database = {
           is_hidden: boolean
           memorial_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -535,6 +548,7 @@ export type Database = {
           recipient_id: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_name?: string | null
@@ -582,6 +596,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           created_at?: string
@@ -632,6 +647,7 @@ export type Database = {
           story: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           adoption_date?: string | null
           avatar_url?: string | null
@@ -673,6 +689,7 @@ export type Database = {
           is_hidden: boolean
           post_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -707,6 +724,7 @@ export type Database = {
           post_id: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -737,6 +755,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           post_id: string
@@ -768,6 +787,7 @@ export type Database = {
           memorial_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           caption?: string | null
@@ -807,6 +827,7 @@ export type Database = {
           is_admin: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -833,6 +854,7 @@ export type Database = {
           id: number
           scope_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bucket: string
           client_hash: string
@@ -858,6 +880,7 @@ export type Database = {
           reason: string | null
           reporter_id: string | null
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
