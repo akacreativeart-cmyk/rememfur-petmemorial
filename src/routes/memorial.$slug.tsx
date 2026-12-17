@@ -1,5 +1,5 @@
 import { GiftKeepsakeDialog } from "@/components/site/GiftKeepsakeDialog";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -21,6 +21,8 @@ import { ReportButton } from "@/components/site/ReportButton";
 import { TheirSky } from "@/components/site/TheirSky";
 import { Polaroid } from "@/components/site/Polaroid";
 import { BetaInviteDialog } from "@/components/site/BetaInviteDialog";
+import { PhotoGrid } from "@/components/site/PhotoLightbox";
+import { SharedJournal } from "@/components/journal/SharedJournal";
 
 
 import { useAuth } from "@/hooks/use-auth";
@@ -33,11 +35,8 @@ export const Route = createFileRoute("/memorial/$slug")({
   validateSearch: (search: Record<string, unknown>): { welcome?: 1 } =>
     search.welcome === 1 || search.welcome === "1" ? { welcome: 1 } : {},
 
-  loader: async ({ params }) => {
-    const data = await getMemorialBySlug({ data: { slug: params.slug } });
-    if (!data) throw notFound();
-    return data;
-  },
+  loader: async ({ params }) => getMemorialBySlug({ data: { slug: params.slug } }),
+  errorComponent: ({ error }: ErrorComponentProps) => <main className="mx-auto max-w-xl px-5 py-16" role="alert"><h1 className="font-display text-3xl">This memorial could not be opened.</h1><p className="mt-3 text-sm text-muted-foreground">{error instanceof Error ? error.message : "Please try again."}</p><Link to="/garden" className="mt-5 inline-block text-primary underline">Return to the garden</Link></main>,
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Memorial — Rememfur" }] };
     const m = loaderData.memorial;
@@ -74,24 +73,34 @@ export const Route = createFileRoute("/memorial/$slug")({
 
 });
 
+type MemorialData = Exclude<Awaited<ReturnType<typeof getMemorialBySlug>>, null>;
+
 function MemorialPage() {
-  const data = Route.useLoaderData();
+  const initial = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const fetchMemorial = useServerFn(getMemorialBySlug);
+  const query = useQuery({
+    queryKey: ["memorial", slug],
+    queryFn: () => fetchMemorial({ data: { slug } }),
+    initialData: initial ?? undefined,
+    retry: false,
+  });
+  if (query.isLoading) return <div className="warm-platform min-h-screen bg-background"><SiteHeader /><main className="mx-auto max-w-4xl px-5 py-16" role="status"><div className="h-80 animate-pulse bg-muted" /><p className="mt-4 text-sm text-muted-foreground">Opening this memorial…</p></main></div>;
+  if (!query.data) return <div className="warm-platform min-h-screen bg-background"><SiteHeader /><main className="mx-auto max-w-xl px-5 py-20 text-center"><h1 className="font-display text-4xl">This memorial is private or unavailable.</h1><p className="mx-auto mt-4 text-sm leading-7 text-muted-foreground">If it belongs to you, sign in to open it. Otherwise, you can visit the public Memory Garden.</p><div className="mt-6 flex justify-center gap-3"><Link to="/login" search={{ redirect: `/memorial/${slug}` }} className="btn-quiet">Sign in</Link><Link to="/garden" className="btn-gold">Visit the garden</Link></div></main></div>;
+  return <MemorialContent data={query.data} />;
+}
+
+function MemorialContent({ data }: { data: MemorialData }) {
   const search = Route.useSearch();
   const isWelcome = search.welcome === 1;
   const { memorial: m, photos, candles, messages } = data;
   const { user } = useAuth();
   const [printOpen, setPrintOpen] = useState(false);
   const qc = useQueryClient();
-  const fetchMemorial = useServerFn(getMemorialBySlug);
   const fetchLightCandle = useServerFn(lightCandle);
   const fetchPostMessage = useServerFn(postMessage);
 
-  const { data: fresh } = useQuery({
-    queryKey: ["memorial", m.slug],
-    queryFn: () => fetchMemorial({ data: { slug: m.slug } }),
-    initialData: data,
-  });
-  const current = fresh ?? data;
+  const current = data;
 
   const candleMut = useMutation({
     mutationFn: (vars: { message?: string }) =>
@@ -193,9 +202,9 @@ function MemorialPage() {
               <div className="flex flex-wrap items-center gap-3 text-sm text-white/80">
                 <div className="flex items-center gap-1.5"><PawLamp size={16} /> {current.candles.length} candles</div>
                 <div className="flex items-center gap-1"><MessageCircle className="h-4 w-4 text-primary" /> {current.messages.length} messages</div>
-                <Button variant="outline" size="sm" onClick={share} className="rounded-full border-white/15 bg-white/10">
+                {m.is_public ? <Button variant="outline" size="sm" onClick={share} className="rounded-full border-white/15 bg-white/10">
                   <Share2 className="mr-1.5 h-3.5 w-3.5" /> Share
-                </Button>
+                </Button> : <span className="rounded-md border border-white/20 px-3 py-1.5 text-xs">Private · only you</span>}
                 {user?.id === m.owner_id && (
                   <Link to="/memorial/$slug/edit" params={{ slug: m.slug }}>
                     <Button variant="outline" size="sm" className="rounded-full border-white/15 bg-white/10">
@@ -222,7 +231,7 @@ function MemorialPage() {
             </div>
           </div>
           <CandleDialog
-            target={{ kind: "memorial", memorial_id: m.id, pet_name: m.pet_name }}
+            target={{ kind: "memorial", memorial_id: m.id, pet_name: m.pet_name, slug: m.slug }}
             onLit={() => qc.invalidateQueries({ queryKey: ["memorial", m.slug] })}
             trigger={
               <button type="button" className="btn-gold w-full sm:w-auto">
@@ -240,6 +249,8 @@ function MemorialPage() {
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground/90">{m.story}</p>
               </section>
             )}
+
+            {m.is_public && <SharedJournal memorialId={m.id} petName={m.pet_name} />}
 
             <TheirSky
               petName={m.pet_name}
@@ -305,11 +316,7 @@ function MemorialPage() {
             {photos.length > 0 && (
               <section className="rounded-lg border border-border/60 bg-card p-7">
                 <h2 className="font-display text-2xl text-foreground">Gallery</h2>
-                <div className="mt-4 grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-5">
-                  {photos.map((p: any) => (
-                    <img key={p.id} src={p.image_url} alt={p.caption ?? m.pet_name} loading="lazy" className="aspect-square rounded-2xl object-cover" />
-                  ))}
-                </div>
+                <div className="mt-4"><PhotoGrid photos={photos.map((photo, index) => ({ url: photo.image_url, alt: photo.caption ?? `${m.pet_name}, gallery photo ${index + 1}`, caption: photo.caption }))} label={`${m.pet_name}'s gallery`} /></div>
               </section>
             )}
 
@@ -365,7 +372,7 @@ function MemorialPage() {
               ) : (
                 <div className="mt-4">
                   <CandleDialog
-                    target={{ kind: "memorial", memorial_id: m.id, pet_name: m.pet_name }}
+                    target={{ kind: "memorial", memorial_id: m.id, pet_name: m.pet_name, slug: m.slug }}
                     onLit={() => qc.invalidateQueries({ queryKey: ["memorial", m.slug] })}
                     trigger={
                       <button type="button" className="btn-gold-sm w-full">
@@ -401,9 +408,9 @@ function MemorialPage() {
 
             {current.candles.length > 0 && (
               <div className="rounded-lg border border-border/60 bg-card p-6">
-                <h3 className="font-display text-lg text-foreground">Recent candles</h3>
-                <ul className="mt-3 space-y-3 text-sm">
-                  {current.candles.slice(0, 8).map((c: any) => (
+                <h3 className="font-display text-lg text-foreground">Candle history</h3>
+                <ul className="mt-3 max-h-[32rem] space-y-3 overflow-y-auto pr-1 text-sm">
+                  {current.candles.map((c: any) => (
                     <li key={c.id} className="flex gap-2">
                       <div className="mt-0.5 shrink-0"><PawLamp size={14} /></div>
                       <div className="min-w-0 flex-1">

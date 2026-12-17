@@ -56,7 +56,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Try again
           </button>
-          <a href="/" className="rounded-full border border-input bg-background px-5 py-2 text-sm hover:bg-accent/10">Go home</a>
+          <Link to="/" className="rounded-md border border-input bg-background px-5 py-2 text-sm hover:bg-accent/10">Go home</Link>
         </div>
       </div>
     </div>
@@ -70,7 +70,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Rememfur — A gentle pet memorial for the love that stays" },
       { name: "description", content: "Honor, remember, and celebrate your pet with a beautiful AI-illustrated memorial, a candle wall, and a community that understands." },
-      { name: "theme-color", content: "#05070f" },
+      { name: "theme-color", content: "#FFFFFF" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },

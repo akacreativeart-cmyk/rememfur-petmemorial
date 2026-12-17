@@ -56,10 +56,10 @@ async function hydratePosts(rows: any[], viewerId: string | null): Promise<FeedP
   );
 
   // Drop posts whose memorial is set but not visible to the viewer.
-  // Orphan posts (no memorial) are only visible to their author.
+  // Untagged posts are public community posts, as the composer explains.
   rows = rows.filter((r) => {
     if (r.memorial_id) return visibleMemMap.has(r.memorial_id);
-    return viewerId && r.author_id === viewerId;
+    return true;
   });
   if (!rows.length) return [];
 
@@ -242,6 +242,38 @@ export const createPost = createServerFn({ method: "POST" })
     return row!;
   });
 
+
+export const updatePost = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) =>
+    z.object({
+      id: z.string().uuid(),
+      caption: z.string().max(2000).nullable().optional(),
+      image_urls: z.array(z.string().url()).max(6).default([]),
+    }).refine((value) => !!value.caption?.trim() || value.image_urls.length > 0, {
+      message: "Keep a few words or at least one photo",
+    }).parse(input),
+  )
+  .handler(async ({ data, context }) => {
+    const { data: updated, error } = await context.supabase
+      .from("posts")
+      .update({ caption: data.caption?.trim() || null, image_url: data.image_urls[0] ?? null, updated_at: new Date().toISOString() })
+      .eq("id", data.id)
+      .eq("author_id", context.userId)
+      .select("id")
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!updated) throw new Error("This post is no longer available.");
+    const { error: deleteError } = await context.supabase.from("post_images").delete().eq("post_id", data.id);
+    if (deleteError) throw new Error(deleteError.message);
+    if (data.image_urls.length) {
+      const { error: imageError } = await context.supabase.from("post_images").insert(
+        data.image_urls.map((url, position) => ({ post_id: data.id, url, position })),
+      );
+      if (imageError) throw new Error(imageError.message);
+    }
+    return { ok: true };
+  });
 
 export const deletePost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

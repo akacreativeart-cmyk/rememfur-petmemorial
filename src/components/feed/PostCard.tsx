@@ -7,6 +7,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { MessageCircle, Trash2, Flower2, Flame } from "lucide-react";
+import { EditPostDialog } from "@/components/feed/EditPostDialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { PawIcon } from "@/components/site/PawIcon";
 import { PawLamp } from "@/components/site/PawLamp";
 import { useAuth } from "@/hooks/use-auth";
@@ -164,9 +166,16 @@ export function PostCard({ post }: { post: FeedPost }) {
             <div className="ml-auto flex items-center gap-1">
               {!isOwner && <ReportButton contentType="post" contentId={post.id} label="Report post" />}
               {isOwner && (
-                <Button variant="ghost" size="icon" onClick={() => del.mutate()} aria-label="Delete" className="h-7 w-7">
-                  <Trash2 className="h-3.5 w-3.5 text-muted-foreground" />
-                </Button>
+                <>
+                  <EditPostDialog post={post} />
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild><Button variant="ghost" size="icon" aria-label="Delete post" className="h-9 w-9"><Trash2 className="h-4 w-4 text-muted-foreground" /></Button></AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader><AlertDialogTitle>Delete this post?</AlertDialogTitle><AlertDialogDescription>Your post, comments and reactions will be removed. The connected memorial will stay safe.</AlertDialogDescription></AlertDialogHeader>
+                      <AlertDialogFooter><AlertDialogCancel>Keep post</AlertDialogCancel><AlertDialogAction className="bg-destructive text-destructive-foreground" onClick={() => del.mutate()}>Delete post</AlertDialogAction></AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </>
               )}
             </div>
           </div>

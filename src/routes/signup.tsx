@@ -132,14 +132,15 @@ function SignupPage() {
               </div>
               <div>
                 <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <Input id="password" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <p className="mt-1 text-xs text-muted-foreground">At least 8 characters.</p>
               </div>
             </div>
             <Button type="submit" disabled={busy} className="mt-5 w-full">
               {busy ? "Creating…" : "Create account"}
             </Button>
             <p className="mt-5 text-center text-sm text-muted-foreground">
-              Already have one? <Link to="/login" className="text-primary hover:underline">Sign in</Link>
+              Already have one? <Link to="/login" search={redirectTo !== "/welcome" ? { redirect: redirectTo } : {}} className="text-primary hover:underline">Sign in</Link>
             </p>
           </form>
         </div>

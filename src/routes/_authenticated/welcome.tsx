@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Feather, Home, PawPrint } from "lucide-react";
+import { Feather, Home, PawPrint, UserRound } from "lucide-react";
 import { PawLamp } from "@/components/site/PawLamp";
 
 export const Route = createFileRoute("/_authenticated/welcome")({
@@ -51,7 +51,11 @@ function WelcomePage() {
           <Feather className="h-4 w-4" />
           Write your first memorial
         </Link>
-        <Link to="/" className="btn-quiet w-full sm:w-auto">
+        <Link to="/settings" className="btn-quiet w-full sm:w-auto">
+          <UserRound className="h-4 w-4" />
+          Set up your profile
+        </Link>
+        <Link to="/" className="link-gold inline-flex min-h-11 items-center justify-center gap-2">
           <Home className="h-4 w-4" />
           Visit home
         </Link>

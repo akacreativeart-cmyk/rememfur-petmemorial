@@ -1,5 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import { useAuth } from "@/hooks/use-auth";
+import { listSavedKeepsakes, toggleSavedKeepsake } from "@/lib/keepsakes.functions";
+import { KeepsakeDetailDialog } from "@/components/site/KeepsakeDetailDialog";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WaitlistDialog } from "@/components/site/WaitlistDialog";
@@ -18,6 +24,7 @@ import {
   Shield,
   Medal,
   Bell,
+  Heart,
 } from "lucide-react";
 
 export const Route = createFileRoute("/marketplace")({
@@ -197,7 +204,29 @@ const sections: Section[] = [
 
 function MarketplacePage() {
   const [active, setActive] = useState<string>("all");
+  const { user } = useAuth();
+  const qc = useQueryClient();
+  const listSavedFn = useServerFn(listSavedKeepsakes);
+  const toggleSavedFn = useServerFn(toggleSavedKeepsake);
+  const savedQuery = useQuery({ queryKey: ["saved-keepsakes"], queryFn: () => listSavedFn(), enabled: !!user });
+  const savedKeys = new Set((savedQuery.data ?? []).map((item) => item.item_key));
+  const toggleSaved = useMutation({
+    mutationFn: (input: { item_key: string; item_name: string; section: string }) => toggleSavedFn({ data: input }),
+    onSuccess: (result) => {
+      toast.success(result.saved ? "Saved to your keepsakes." : "Removed from your saved keepsakes.");
+      qc.invalidateQueries({ queryKey: ["saved-keepsakes"] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
   const visible = active === "all" ? sections : sections.filter((s) => s.id === active);
+
+  function changeSaved(section: string, item: Item) {
+    if (!user) {
+      toast.info("Sign in to keep a saved-keepsakes list across devices.");
+      return;
+    }
+    toggleSaved.mutate({ item_key: `${section}:${item.name}`, item_name: item.name, section });
+  }
 
   return (
     <div className="warm-platform min-h-screen bg-background text-foreground">
@@ -209,11 +238,18 @@ function MarketplacePage() {
           </div>
           <h1 className="mt-3 font-display text-3xl text-foreground md:text-4xl">Marketplace</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Memory gifts, vetted products, trusted services — plus grief support, adoption, hero & service pets.
+            Browse the existing catalog and save what feels meaningful. Requests are demo only; no payment is taken.
           </p>
         </header>
 
-        <nav className="mt-5 -mx-1 flex gap-2 overflow-x-auto pb-2">
+        {user && (savedQuery.data?.length ?? 0) > 0 && (
+          <section className="mt-5 border-y border-border py-4" aria-labelledby="saved-keepsakes-title">
+            <h2 id="saved-keepsakes-title" className="flex items-center gap-2 text-sm font-medium"><Heart className="h-4 w-4 fill-current text-primary" /> Your saved keepsakes</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">{savedQuery.data!.map((item) => <li key={item.item_key}><button type="button" onClick={() => toggleSaved.mutate({ item_key: item.item_key, item_name: item.item_name, section: item.section })} className="min-h-10 border border-border bg-card px-3 text-xs text-foreground transition duration-500 hover:bg-muted" aria-label={`Remove ${item.item_name} from saved keepsakes`}>{item.item_name} <span aria-hidden="true">×</span></button></li>)}</ul>
+          </section>
+        )}
+
+        <nav className="mt-5 -mx-1 flex gap-2 overflow-x-auto pb-2" aria-label="Marketplace sections">
           {[{ id: "all", title: "All" }, ...sections].map((s) => (
             <button
               key={s.id}
@@ -261,22 +297,12 @@ function MarketplacePage() {
                           {it.note && <span className="italic text-muted-foreground">{it.note}</span>}
                         </div>
                       </div>
-                      <div className="mt-2 flex items-center justify-between gap-2">
-                        {it.price ? (
-                          <div className="text-xs font-medium text-primary">{it.price}</div>
-                        ) : <span />}
-                        <WaitlistDialog
-                          itemName={it.name}
-                          section={id}
-                          trigger={
-                            <button
-                              type="button"
-                              className="inline-flex items-center gap-1 rounded-md border border-border bg-transparent px-2.5 py-1 text-[10px] font-medium text-primary transition hover:bg-muted"
-                            >
-                              <Bell className="h-3 w-3" /> Notify me
-                            </button>
-                          }
-                        />
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                        {it.price ? <div className="text-xs font-medium text-primary">{it.price}</div> : <span />}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <KeepsakeDetailDialog item={it} section={id} saved={savedKeys.has(`${id}:${it.name}`)} onToggleSaved={() => changeSaved(id, it)} trigger={<button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border bg-transparent px-2.5 text-[10px] font-medium text-primary transition hover:bg-muted"><Heart className={`h-3 w-3 ${savedKeys.has(`${id}:${it.name}`) ? "fill-current" : ""}`} /> Details</button>} />
+                          <WaitlistDialog itemName={it.name} section={id} trigger={<button type="button" className="inline-flex min-h-9 items-center gap-1 rounded-md border border-border bg-transparent px-2.5 text-[10px] font-medium text-primary transition hover:bg-muted"><Bell className="h-3 w-3" /> Notify me</button>} />
+                        </div>
                       </div>
                     </div>
                   </li>

@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { requestBetaInvite } from "@/lib/beta.functions";
+import { requestConsolation } from "@/lib/consolations.functions";
 
 type Variant = "console" | "waitlist";
 
@@ -24,10 +25,9 @@ type Variant = "console" | "waitlist";
  *
  * Two shapes, one dialog, one table (`beta_invites`).
  *
- * • `console` — someone wants to bring a grieving friend here. We collect
- *   the friend's name + email (email required so we can reach them) and an
- *   optional short message. Saved as `email = friend, note = "{friend} · {msg}"`,
- *   with the caller-provided `source` (e.g. "console-friend").
+ * • `console` — someone leaves kind words for a grieving friend. Each request
+ *   is retained separately in `consolation_requests`; email delivery remains
+ *   explicitly unavailable until an email integration is configured.
  * • `waitlist` — the caller wants early access for themselves. Classic
  *   email + optional "who are you here for" note.
  */
@@ -49,13 +49,14 @@ export function BetaInviteDialog({
   const setOpen = onOpenChange ?? setInternalOpen;
 
   const fn = useServerFn(requestBetaInvite);
+  const consolationFn = useServerFn(requestConsolation);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent className="sm:max-w-md">
         {variant === "console" ? (
-          <ConsoleFlow source={source} fn={fn} onClose={() => setOpen(false)} />
+          <ConsoleFlow source={source} fn={consolationFn} onClose={() => setOpen(false)} />
         ) : (
           <WaitlistFlow source={source} fn={fn} onClose={() => setOpen(false)} />
         )}
@@ -161,7 +162,7 @@ function ConsoleFlow({
   onClose,
 }: {
   source: string;
-  fn: ReturnType<typeof useServerFn<typeof requestBetaInvite>>;
+  fn: ReturnType<typeof useServerFn<typeof requestConsolation>>;
   onClose: () => void;
 }) {
   const [friend, setFriend] = useState("");
@@ -177,7 +178,8 @@ function ConsoleFlow({
       fn({
         data: {
           email: email.trim(),
-          note: `${friend.trim()}${message.trim() ? ` · ${message.trim()}` : ""}`,
+          recipient_name: friend.trim(),
+          message: message.trim() || null,
           source,
         },
       }),
@@ -190,12 +192,12 @@ function ConsoleFlow({
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2 font-display text-xl">
           <Heart className="h-4 w-4 text-primary" />
-          {done ? "Your message is on its way." : "Console a friend"}
+          {done ? "Your kind words are saved." : "Console a friend"}
         </DialogTitle>
         <DialogDescription>
           {done
-            ? "They'll know you were there."
-            : "We'll help you find the words, and invite them somewhere gentle."}
+            ? "This preview keeps your request safely. Email delivery is not connected yet."
+            : "Write a short, supportive message. This prototype saves the request; it does not send email yet."}
         </DialogDescription>
       </DialogHeader>
 
@@ -246,8 +248,8 @@ function ConsoleFlow({
       ) : (
         <div className="pt-2">
           <p className="rounded-2xl border border-border/60 bg-muted/30 p-4 text-sm text-foreground/80">
-            We'll send {friend.trim() || "your friend"} a gentle invitation to a place that
-            understands. No noise, no pressure — just a soft door, when they're ready.
+            Your message for {friend.trim() || "your friend"} is stored as a consolation request.
+            An email service is still needed before it can be delivered.
           </p>
         </div>
       )}
@@ -266,7 +268,7 @@ function ConsoleFlow({
               disabled={!canSubmit || mut.isPending}
               className="btn-gold-sm w-full sm:w-auto"
             >
-              {mut.isPending ? "Sending…" : "Send the lamp"}
+              {mut.isPending ? "Saving…" : "Save kind words"}
             </button>
           </>
         )}

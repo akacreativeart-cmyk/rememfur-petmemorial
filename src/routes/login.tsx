@@ -118,11 +118,14 @@ function LoginPage() {
                 <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
               </div>
             </div>
-            <Button type="submit" disabled={busy} className="mt-5 w-full">
+            <div className="mt-2 text-right">
+              <Link to="/forgot-password" className="text-xs text-primary hover:underline">Forgot your password?</Link>
+            </div>
+            <Button type="submit" disabled={busy} className="mt-5 min-h-11 w-full">
               {busy ? "Signing in…" : "Sign in"}
             </Button>
             <p className="mt-5 text-center text-sm text-muted-foreground">
-              New here? <Link to="/signup" className="text-primary hover:underline">Create an account</Link>
+              New here? <Link to="/signup" search={redirectTo !== "/welcome" ? { redirect: redirectTo } : {}} className="text-primary hover:underline">Create an account</Link>
             </p>
           </form>
         </div>

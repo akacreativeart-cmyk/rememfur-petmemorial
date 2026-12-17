@@ -97,6 +97,7 @@ function CreatePage() {
 
   // Submit / auth
   const [submitting, setSubmitting] = useState(false);
+  const [isPublic, setIsPublic] = useState(true);
   const [authOpen, setAuthOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
   const finishOnAuthRef = useRef(false);
@@ -265,7 +266,7 @@ function CreatePage() {
           epitaph: message.trim() ? message.trim().slice(0, 200) : null,
           story: null,
           hero_image_url: heroUrl,
-          is_public: true,
+          is_public: isPublic,
           nickname: nickname.trim() || null,
           pronouns: pronouns || null,
           breed: breedField,
@@ -355,6 +356,8 @@ function CreatePage() {
               message={message}
               heroPreviewUrl={heroPreviewUrl}
               submitting={submitting}
+              isPublic={isPublic}
+              setIsPublic={setIsPublic}
               onPublish={publish}
               onOrderPrint={() => setPrintOpen(true)}
             />
@@ -747,13 +750,15 @@ function StepMessage({
 }
 
 function StepPreview({
-  petName, nickname, message, heroPreviewUrl, submitting, onPublish, onOrderPrint,
+  petName, nickname, message, heroPreviewUrl, submitting, isPublic, setIsPublic, onPublish, onOrderPrint,
 }: {
   petName: string;
   nickname: string;
   message: string;
   heroPreviewUrl: string | null;
   submitting: boolean;
+  isPublic: boolean;
+  setIsPublic: (value: boolean) => void;
   onPublish: () => void;
   onOrderPrint: () => void;
 }) {
@@ -768,9 +773,20 @@ function StepPreview({
         message={message}
         onOrderPrint={onOrderPrint}
       />
-      <p className="text-center text-[12px] text-muted-foreground">
-        Publishing opens their memorial page — their constellation, the wall of candles, and this keepsake.
-      </p>
+      <fieldset className="border-y border-border py-5">
+        <legend className="text-sm font-medium text-foreground">Who can visit this memorial?</legend>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <label className={`flex min-h-16 cursor-pointer items-center gap-3 border p-3 ${isPublic ? "border-primary bg-accent/40" : "border-border"}`}>
+            <input type="radio" name="memorial-visibility" checked={isPublic} onChange={() => setIsPublic(true)} />
+            <span><span className="block text-sm font-medium">Public</span><span className="text-xs text-muted-foreground">Shareable and open to kind words.</span></span>
+          </label>
+          <label className={`flex min-h-16 cursor-pointer items-center gap-3 border p-3 ${!isPublic ? "border-primary bg-accent/40" : "border-border"}`}>
+            <input type="radio" name="memorial-visibility" checked={!isPublic} onChange={() => setIsPublic(false)} />
+            <span><span className="block text-sm font-medium">Only me</span><span className="text-xs text-muted-foreground">A private page, visible only to you.</span></span>
+          </label>
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">You can change this at any time.</p>
+      </fieldset>
       {submitting && (
         <div className="flex justify-center text-sm text-muted-foreground">
           <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Lighting their memorial…

@@ -76,7 +76,7 @@ export function PhotoCarousel({
         type="button"
         aria-label="Previous photo"
         onClick={() => go(index - 1)}
-        className="absolute left-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white backdrop-blur transition hover:bg-black/60 group-hover:block"
+        className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition duration-500 hover:bg-black/70 md:hidden md:group-hover:flex"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -84,7 +84,7 @@ export function PhotoCarousel({
         type="button"
         aria-label="Next photo"
         onClick={() => go(index + 1)}
-        className="absolute right-2 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/40 p-1.5 text-white backdrop-blur transition hover:bg-black/60 group-hover:block"
+        className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition duration-500 hover:bg-black/70 md:hidden md:group-hover:flex"
       >
         <ChevronRight className="h-4 w-4" />
       </button>
@@ -96,8 +96,8 @@ export function PhotoCarousel({
             type="button"
             aria-label={`Go to photo ${i + 1}`}
             onClick={() => go(i)}
-            className={`h-1.5 rounded-full transition-all ${
-              i === index ? "w-4 bg-white" : "w-1.5 bg-white/55"
+            className={`h-8 w-8 rounded-full p-3 transition-all duration-500 ${
+              i === index ? "bg-white" : "bg-white/55"
             }`}
           />
         ))}

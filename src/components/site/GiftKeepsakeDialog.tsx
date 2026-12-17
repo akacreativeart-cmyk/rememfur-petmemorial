@@ -3,10 +3,11 @@ import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Check } from "lucide-react";
+import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { requestBetaInvite } from "@/lib/beta.functions";
+import { requestConsolation } from "@/lib/consolations.functions";
 import keychainImg from "@/assets/keepsake-keychain.jpg";
 import stoneImg from "@/assets/keepsake-stone.jpg";
 
@@ -29,11 +30,11 @@ export function GiftKeepsakeDialog({ trigger, petName, source = "gift-keepsake" 
   const [pick, setPick] = useState<string>("frame");
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
-  const send = useServerFn(requestBetaInvite);
+  const send = useServerFn(requestConsolation);
   const item = KEEPSAKES.find((k) => k.id === pick)!;
   const mut = useMutation({
-    mutationFn: () => send({ data: { email, source: source.slice(0, 80), note: `${item.name}${petName ? ` · for ${petName}` : ""}${note ? ` · ${note}` : ""}`.slice(0, 500) } }),
-    onSuccess: () => { toast.success("Request sent. We'll be in touch."); setOpen(false); setNote(""); },
+    mutationFn: () => send({ data: { email: email.trim(), source: source.slice(0, 80), recipient_name: petName || null, keepsake_name: item.name, message: note.trim() || null } }),
+    onSuccess: () => { toast.success("Your demo gift request is saved. No payment was taken."); setOpen(false); setNote(""); },
     onError: () => toast.error("Please check the email and try again."),
   });
   return (
@@ -41,8 +42,8 @@ export function GiftKeepsakeDialog({ trigger, petName, source = "gift-keepsake" 
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle className="font-display text-2xl">Send a keepsake</DialogTitle>
-          <DialogDescription>{petName ? `Something to hold, for ${petName}.` : "Something to hold."}</DialogDescription>
+          <DialogTitle className="font-display text-2xl">Request a keepsake</DialogTitle>
+          <DialogDescription>{petName ? `A demo gift request in memory of ${petName}.` : "A demo gift request, saved for follow-up."}</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-3 gap-2">
           {KEEPSAKES.map((k) => (
@@ -58,10 +59,12 @@ export function GiftKeepsakeDialog({ trigger, petName, source = "gift-keepsake" 
           ))}
         </div>
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); mut.mutate(); }}>
-          <Input type="email" required placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <Textarea rows={2} maxLength={300} placeholder="A short note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
-          <button type="submit" disabled={mut.isPending} className="btn-gold w-full">{mut.isPending ? "Sending…" : `Request ${item.name}`}</button>
-          <p className="text-center text-xs text-muted-foreground">Checkout is coming soon. We'll email you to complete it.</p>
+          <Label htmlFor="keepsake-email">Your email</Label>
+          <Input id="keepsake-email" type="email" autoComplete="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Label htmlFor="keepsake-note">A short note (optional)</Label>
+          <Textarea id="keepsake-note" rows={2} maxLength={300} placeholder="A few kind words" value={note} onChange={(e) => setNote(e.target.value)} />
+          <button type="submit" disabled={mut.isPending} className="btn-gold w-full">{mut.isPending ? "Saving…" : `Save ${item.name} request`}</button>
+          <p className="text-center text-xs text-muted-foreground">Demo gift request only. No payment details are collected and no charge is made.</p>
         </form>
       </DialogContent>
     </Dialog>

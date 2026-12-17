@@ -18,6 +18,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { lightCandleGuest, lightCandleGuestOnPost } from "@/lib/candle-guest.functions";
+import { lightCandle } from "@/lib/tributes.functions";
+import { lightCandleOnPost } from "@/lib/post-candle.functions";
 import { listMyMemorials } from "@/lib/memorials.functions";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -54,23 +56,24 @@ export function CandleDialog({ target, trigger, onLit }: Props) {
 
   const memorialFn = useServerFn(lightCandleGuest);
   const postFn = useServerFn(lightCandleGuestOnPost);
+  const memorialAuthFn = useServerFn(lightCandle);
+  const postAuthFn = useServerFn(lightCandleOnPost);
 
   const mut = useMutation({
     mutationFn: async () => {
-      // Only authenticated users may attach name/message. Guests light anonymously.
       const accountName = typeof user?.user_metadata?.display_name === "string"
         ? user.user_metadata.display_name.trim()
         : "";
       const safeName = user ? name.trim() || accountName || null : null;
-      const safeMessage = user ? message || null : null;
+      const safeMessage = user ? message.trim() || null : null;
       if (target.kind === "memorial") {
-        return memorialFn({
-          data: { memorial_id: target.memorial_id, name: safeName, message: safeMessage },
-        });
+        return user
+          ? memorialAuthFn({ data: { memorial_id: target.memorial_id, lit_by_name: safeName, message: safeMessage } })
+          : memorialFn({ data: { memorial_id: target.memorial_id, name: null, message: null } });
       }
-      return postFn({
-        data: { post_id: target.post_id, name: safeName, message: safeMessage },
-      });
+      return user
+        ? postAuthFn({ data: { post_id: target.post_id, message: safeMessage } })
+        : postFn({ data: { post_id: target.post_id, name: null, message: null } });
     },
     onSuccess: () => {
       softHaptic(20);
@@ -132,9 +135,9 @@ export function CandleDialog({ target, trigger, onLit }: Props) {
           </DialogTitle>
           <DialogDescription>
             {lit
-              ? "Thank you. Their sky is a little brighter because of you."
+              ? "Your candle is now part of this memorial's history."
               : user
-                ? "Leave up to two short lines — they'll glow softly beside their star."
+                ? "Add your name and a short dedication if you wish. There is no pressure to share."
                 : "Anyone can light a candle right now — no account needed."}
           </DialogDescription>
         </DialogHeader>
@@ -190,7 +193,7 @@ export function CandleDialog({ target, trigger, onLit }: Props) {
               className="w-full rounded-full bg-[var(--cta)] text-[var(--cta-foreground,white)] hover:opacity-90"
             >
               <PawLamp size={16} glow={false} />
-              {mut.isPending ? "Releasing…" : user ? "Release the star" : "Light a candle anonymously"}
+              {mut.isPending ? "Lighting…" : user ? "Light this candle" : "Light a candle anonymously"}
             </Button>
           </div>
         ) : (

@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { listMyMemorials } from "@/lib/memorials.functions";
+import { listMyMemorials, listArchivedMemorials, restoreMemorial } from "@/lib/memorials.functions";
+import { listMyCandles } from "@/lib/tributes.functions";
 import { sinceYouWereAway } from "@/lib/notifications.functions";
 import { memoryKeeperOverview } from "@/lib/memories.functions";
 import { useAuth } from "@/hooks/use-auth";
-import { Plus, Flame, MessageCircle, Heart, X, PawPrint, BookHeart } from "lucide-react";
+import { Plus, Flame, MessageCircle, Heart, X, PawPrint, BookHeart, ArchiveRestore, Feather, HeartHandshake, Users, Lock, Globe2 } from "lucide-react";
 import { PawLamp } from "@/components/site/PawLamp";
 import { format } from "date-fns";
 import { toast } from "sonner";
@@ -52,10 +53,11 @@ function phrase(count: number, type: string, petName: string) {
 
 function Dashboard() {
   const { user } = useAuth();
+  const qc = useQueryClient();
   const fetchMine = useServerFn(listMyMemorials);
   const fetchSince = useServerFn(sinceYouWereAway);
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ["my-memorials"],
     queryFn: () => fetchMine(),
     enabled: !!user,
@@ -72,9 +74,23 @@ function Dashboard() {
     staleTime: 60_000,
   });
 
+  const archivedFn = useServerFn(listArchivedMemorials);
+  const restoreFn = useServerFn(restoreMemorial);
+  const candlesFn = useServerFn(listMyCandles);
+  const archivedQuery = useQuery({ queryKey: ["archived-memorials"], queryFn: () => archivedFn(), enabled: !!user });
+  const candlesQuery = useQuery({ queryKey: ["my-candles"], queryFn: () => candlesFn(), enabled: !!user });
+  const restore = useMutation({
+    mutationFn: (id: string) => restoreFn({ data: { id } }),
+    onSuccess: () => {
+      toast.success("Memorial restored. It remains private until you choose to publish it.");
+      qc.invalidateQueries({ queryKey: ["my-memorials"] });
+      qc.invalidateQueries({ queryKey: ["archived-memorials"] });
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+
   const [dismissed, setDismissed] = useState(false);
   const banner = !dismissed && (since?.length ?? 0) > 0 ? since! : [];
-
 
   return (
     <div>
@@ -113,6 +129,13 @@ function Dashboard() {
         </div>
       )}
 
+      <nav aria-label="Your quiet spaces" className="mb-10 grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-4">
+        <Link to="/journal" className="flex min-h-20 flex-col items-center justify-center gap-2 bg-card px-3 text-center text-xs text-foreground transition duration-500 hover:bg-secondary"><BookHeart className="h-5 w-5 text-primary" strokeWidth={1.5} />Living timeline</Link>
+        <Link to="/create/memorial" className="flex min-h-20 flex-col items-center justify-center gap-2 bg-card px-3 text-center text-xs text-foreground transition duration-500 hover:bg-secondary"><Feather className="h-5 w-5 text-primary" strokeWidth={1.5} />Write a memorial</Link>
+        <Link to="/" hash="console" className="flex min-h-20 flex-col items-center justify-center gap-2 bg-card px-3 text-center text-xs text-foreground transition duration-500 hover:bg-secondary"><HeartHandshake className="h-5 w-5 text-primary" strokeWidth={1.5} />Consolations</Link>
+        <Link to="/community" className="flex min-h-20 flex-col items-center justify-center gap-2 bg-card px-3 text-center text-xs text-foreground transition duration-500 hover:bg-secondary"><Users className="h-5 w-5 text-primary" strokeWidth={1.5} />Community</Link>
+      </nav>
+
       <MemoryKeeper />
 
       <div className="mt-12 flex flex-wrap items-end justify-between gap-3">
@@ -129,7 +152,9 @@ function Dashboard() {
       </div>
 
       <div className="mt-6">
-        {isLoading ? (
+        {isError ? (
+          <div className="border-l-2 border-destructive bg-secondary/50 p-6" role="alert"><p className="font-display text-xl">Your memorials could not be opened.</p><Button variant="outline" className="mt-3" onClick={() => refetch()}>Try again</Button></div>
+        ) : isLoading ? (
           <div className="grid gap-4 md:grid-cols-2">
             {[...Array(2)].map((_, i) => <div key={i} className="h-44 animate-pulse rounded-[20px] bg-muted" />)}
           </div>
@@ -146,7 +171,8 @@ function Dashboard() {
                   </div>
                   <div className="flex flex-col py-1">
                     <div className="font-display text-xl text-foreground">{m.pet_name}</div>
-                    <div className="text-xs text-muted-foreground capitalize">{m.species}{m.passing_date ? ` · Angel day ${format(new Date(m.passing_date), "MMM d")}` : ""}</div>
+                    <div className="text-xs text-muted-foreground capitalize">{m.species}{m.passing_date ? ` · ${format(new Date(m.passing_date), "MMM d")}` : ""}</div>
+                    <div className="mt-1 inline-flex items-center gap-1 text-[11px] text-muted-foreground">{m.is_public ? <><Globe2 className="h-3 w-3" /> Public</> : <><Lock className="h-3 w-3" /> Private</>}</div>
                     <div className="mt-auto text-xs text-primary group-hover:underline">View memorial →</div>
                   </div>
                 </Link>
@@ -155,6 +181,25 @@ function Dashboard() {
           </div>
         )}
       </div>
+
+      <section id="your-candles" className="mt-12 scroll-mt-24 border-t border-border pt-7" aria-labelledby="your-candles-title">
+        <div className="flex items-center gap-2"><Flame className="h-5 w-5 text-primary" strokeWidth={1.5} /><h2 id="your-candles-title" className="font-display text-2xl">Candles you've lit</h2></div>
+        {candlesQuery.isLoading ? <div className="mt-4 h-20 animate-pulse bg-muted" /> : candlesQuery.isError ? <p className="mt-4 text-sm text-muted-foreground">Your candle history could not be loaded.</p> : (candlesQuery.data?.length ?? 0) === 0 ? <p className="mt-4 text-sm leading-7 text-muted-foreground">No candles yet. When you light one, its dedication will be kept here.</p> : (
+          <ul className="mt-4 divide-y divide-border border-y border-border">
+            {candlesQuery.data!.map((candle) => <li key={candle.id} className="py-4"><Link to="/memorial/$slug" params={{ slug: candle.memorial_slug }} className="font-display text-lg text-foreground hover:text-primary">For {candle.pet_name}</Link>{candle.message && <p className="mt-1 text-sm italic text-muted-foreground">“{candle.message}”</p>}<time dateTime={candle.created_at} className="mt-1 block text-[11px] text-muted-foreground">{format(new Date(candle.created_at), "d MMM yyyy · h:mm a")}</time></li>)}
+          </ul>
+        )}
+      </section>
+
+      {(archivedQuery.data?.length ?? 0) > 0 && (
+        <section className="mt-12 border-t border-border pt-7" aria-labelledby="archived-title">
+          <h2 id="archived-title" className="font-display text-2xl">Archived memorials</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Private and resting. Restore one whenever you're ready.</p>
+          <ul className="mt-4 divide-y divide-border border-y border-border">
+            {archivedQuery.data!.map((memorial) => <li key={memorial.id} className="flex items-center justify-between gap-4 py-4"><div><p className="font-display text-lg">{memorial.pet_name}</p><p className="text-xs capitalize text-muted-foreground">{memorial.species}</p></div><Button variant="outline" size="sm" disabled={restore.isPending} onClick={() => restore.mutate(memorial.id)}><ArchiveRestore className="h-4 w-4" /> Restore</Button></li>)}
+          </ul>
+        </section>
+      )}
 
     </div>
   );

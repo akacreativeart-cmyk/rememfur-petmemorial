@@ -42,6 +42,27 @@ export const postMessage = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const listMyCandles = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("candles")
+      .select("id, message, created_at, memorial_id, memorials!inner(slug, pet_name)")
+      .eq("lit_by", context.userId)
+      .eq("is_hidden", false)
+      .order("created_at", { ascending: false })
+      .limit(30);
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((row: any) => ({
+      id: row.id as string,
+      message: row.message as string | null,
+      created_at: row.created_at as string,
+      memorial_id: row.memorial_id as string,
+      memorial_slug: row.memorials?.slug as string,
+      pet_name: row.memorials?.pet_name as string,
+    }));
+  });
+
 export const leaveFlower = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) =>

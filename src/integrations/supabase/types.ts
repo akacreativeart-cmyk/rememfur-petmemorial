@@ -113,6 +113,51 @@ export type Database = {
           },
         ]
       }
+      consolation_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          keepsake_name: string | null
+          message: string | null
+          recipient_name: string | null
+          sender_id: string | null
+          source: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          keepsake_name?: string | null
+          message?: string | null
+          recipient_name?: string | null
+          sender_id?: string | null
+          source: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          keepsake_name?: string | null
+          message?: string | null
+          recipient_name?: string | null
+          sender_id?: string | null
+          source?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "consolation_requests_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       follows: {
         Row: {
           created_at: string
@@ -137,29 +182,38 @@ export type Database = {
           author_id: string
           body: string
           created_at: string
+          entry_at: string
           id: string
+          kind: string
           memorial_id: string | null
           title: string | null
           updated_at: string
+          visibility: string
         }
         ComputedFields: never
         Insert: {
           author_id: string
           body: string
           created_at?: string
+          entry_at?: string
           id?: string
+          kind?: string
           memorial_id?: string | null
           title?: string | null
           updated_at?: string
+          visibility?: string
         }
         Update: {
           author_id?: string
           body?: string
           created_at?: string
+          entry_at?: string
           id?: string
+          kind?: string
           memorial_id?: string | null
           title?: string | null
           updated_at?: string
+          visibility?: string
         }
         Relationships: [
           {
@@ -174,6 +228,42 @@ export type Database = {
             columns: ["memorial_id"]
             isOneToOne: false
             referencedRelation: "memorials"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      journal_photos: {
+        Row: {
+          caption: string | null
+          created_at: string
+          entry_id: string
+          id: string
+          position: number
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string | null
+          created_at?: string
+          entry_id: string
+          id?: string
+          position?: number
+          storage_path: string
+        }
+        Update: {
+          caption?: string | null
+          created_at?: string
+          entry_id?: string
+          id?: string
+          position?: number
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "journal_photos_entry_id_fkey"
+            columns: ["entry_id"]
+            isOneToOne: false
+            referencedRelation: "journal_entries"
             referencedColumns: ["id"]
           },
         ]
@@ -304,6 +394,8 @@ export type Database = {
           id: string
           image_url: string
           memorial_id: string
+          position: number
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
@@ -312,6 +404,8 @@ export type Database = {
           id?: string
           image_url: string
           memorial_id: string
+          position?: number
+          updated_at?: string
         }
         Update: {
           caption?: string | null
@@ -319,6 +413,8 @@ export type Database = {
           id?: string
           image_url?: string
           memorial_id?: string
+          position?: number
+          updated_at?: string
         }
         Relationships: [
           {
@@ -898,6 +994,42 @@ export type Database = {
           reporter_id?: string | null
         }
         Relationships: []
+      }
+      saved_keepsakes: {
+        Row: {
+          created_at: string
+          id: string
+          item_key: string
+          item_name: string
+          section: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_key: string
+          item_name: string
+          section: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_key?: string
+          item_name?: string
+          section?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_keepsakes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

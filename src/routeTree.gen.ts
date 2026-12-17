@@ -16,12 +16,14 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdoptionRouteImport } from './routes/adoption'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GardenRouteImport } from './routes/garden'
 import { Route as GriefSupportRouteImport } from './routes/grief-support'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MedicalRouteImport } from './routes/medical'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -73,6 +75,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GardenRoute = GardenRouteImport.update({
   id: '/garden',
   path: '/garden',
@@ -101,6 +108,11 @@ const MedicalRoute = MedicalRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesRoute = ResourcesRouteImport.update({
@@ -193,12 +205,14 @@ export interface FileRoutesByFullPath {
   '/adoption': typeof AdoptionRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/garden': typeof GardenRoute
   '/grief-support': typeof GriefSupportRoute
   '/login': typeof LoginRoute
   '/marketplace': typeof MarketplaceRoute
   '/medical': typeof MedicalRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -223,12 +237,14 @@ export interface FileRoutesByTo {
   '/adoption': typeof AdoptionRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/garden': typeof GardenRoute
   '/grief-support': typeof GriefSupportRoute
   '/login': typeof LoginRoute
   '/marketplace': typeof MarketplaceRoute
   '/medical': typeof MedicalRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -255,12 +271,14 @@ export interface FileRoutesById {
   '/adoption': typeof AdoptionRoute
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/garden': typeof GardenRoute
   '/grief-support': typeof GriefSupportRoute
   '/login': typeof LoginRoute
   '/marketplace': typeof MarketplaceRoute
   '/medical': typeof MedicalRoute
   '/privacy': typeof PrivacyRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -287,12 +305,14 @@ export interface FileRouteTypes {
     | '/adoption'
     | '/community'
     | '/contact'
+    | '/forgot-password'
     | '/garden'
     | '/grief-support'
     | '/login'
     | '/marketplace'
     | '/medical'
     | '/privacy'
+    | '/reset-password'
     | '/resources'
     | '/signup'
     | '/sitemap.xml'
@@ -317,12 +337,14 @@ export interface FileRouteTypes {
     | '/adoption'
     | '/community'
     | '/contact'
+    | '/forgot-password'
     | '/garden'
     | '/grief-support'
     | '/login'
     | '/marketplace'
     | '/medical'
     | '/privacy'
+    | '/reset-password'
     | '/resources'
     | '/signup'
     | '/sitemap.xml'
@@ -348,12 +370,14 @@ export interface FileRouteTypes {
     | '/adoption'
     | '/community'
     | '/contact'
+    | '/forgot-password'
     | '/garden'
     | '/grief-support'
     | '/login'
     | '/marketplace'
     | '/medical'
     | '/privacy'
+    | '/reset-password'
     | '/resources'
     | '/signup'
     | '/sitemap.xml'
@@ -380,12 +404,14 @@ export interface RootRouteChildren {
   AdoptionRoute: typeof AdoptionRoute
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   GardenRoute: typeof GardenRoute
   GriefSupportRoute: typeof GriefSupportRoute
   LoginRoute: typeof LoginRoute
   MarketplaceRoute: typeof MarketplaceRoute
   MedicalRoute: typeof MedicalRoute
   PrivacyRoute: typeof PrivacyRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -447,6 +473,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/garden': {
       id: '/garden'
       path: '/garden'
@@ -487,6 +520,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources': {
@@ -647,12 +687,14 @@ const rootRouteChildren: RootRouteChildren = {
   AdoptionRoute: AdoptionRoute,
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   GardenRoute: GardenRoute,
   GriefSupportRoute: GriefSupportRoute,
   LoginRoute: LoginRoute,
   MarketplaceRoute: MarketplaceRoute,
   MedicalRoute: MedicalRoute,
   PrivacyRoute: PrivacyRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

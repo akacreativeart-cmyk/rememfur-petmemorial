@@ -1,4 +1,5 @@
 import { Link, useRouter, useLocation } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useIsAdmin } from "@/hooks/use-admin";
@@ -23,6 +24,7 @@ export function SiteHeader() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const isAdmin = useIsAdmin();
+  const queryClient = useQueryClient();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(false);
 
@@ -57,6 +59,13 @@ export function SiteHeader() {
     { to: "/marketplace", label: "Shop" },
   ];
 
+  const handleSignOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await signOut();
+    await router.navigate({ to: "/", replace: true });
+  };
+
   const isActive = (to: string) =>
     to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(to + "/");
 
@@ -89,7 +98,7 @@ export function SiteHeader() {
 
           {user ? (
             <button
-              onClick={() => signOut()}
+              onClick={handleSignOut}
               aria-label="Sign out"
               className="header-icon flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-muted"
             >
@@ -147,25 +156,25 @@ export function SiteHeader() {
                   <div className="my-4 h-px bg-muted" />
                   <nav className="space-y-1">
                     {authItems.map(({ to, label, icon: Icon }) => (
-                      <a
+                      <Link
                         key={to}
-                        href={to}
+                        to={to}
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
                         <Icon className="h-5 w-5 text-primary" />
                         {label}
-                      </a>
+                      </Link>
                     ))}
                     {isAdmin && (
-                      <a
-                        href="/admin"
+                      <Link
+                        to="/admin"
                         onClick={() => setMobileOpen(false)}
                         className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
                         <ShieldCheck className="h-5 w-5 text-primary" />
                         Admin · Moderation
-                      </a>
+                      </Link>
                     )}
                   </nav>
                 </>
@@ -264,7 +273,7 @@ export function SiteHeader() {
           <NotificationBell />
           {user ? (
             <button
-              onClick={() => signOut()}
+              onClick={handleSignOut}
               aria-label="Sign out"
               className="header-icon flex h-9 w-9 items-center justify-center rounded-full text-foreground hover:bg-muted"
             >
@@ -316,25 +325,25 @@ export function SiteHeader() {
                   <div className="my-4 h-px bg-muted" />
                   <nav className="space-y-1">
                     {authItems.map(({ to, label, icon: Icon }) => (
-                      <a
+                      <Link
                         key={to}
-                        href={to}
+                        to={to}
                         onClick={() => setDesktopOpen(false)}
                         className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
                         <Icon className="h-5 w-5 text-primary" />
                         {label}
-                      </a>
+                      </Link>
                     ))}
                     {isAdmin && (
-                      <a
-                        href="/admin"
+                      <Link
+                        to="/admin"
                         onClick={() => setDesktopOpen(false)}
                         className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
                         <ShieldCheck className="h-5 w-5 text-primary" />
                         Admin · Moderation
-                      </a>
+                      </Link>
                     )}
                   </nav>
                 </>

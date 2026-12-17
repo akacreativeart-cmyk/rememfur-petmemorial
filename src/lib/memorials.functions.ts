@@ -1,10 +1,25 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { slugify, withRandomSuffix } from "./slug";
+import { memorialVisibleTo } from "./visibility";
 
 const OPTIONAL_STR = z.string().max(120).nullable().optional();
+
+const PUBLIC_MEMORIAL_FIELDS = "id, owner_id, slug, pet_name, species, breed, nickname, pronouns, approx_age, birth_date, passing_date, epitaph, story, hero_image_url, transformed_image_url, transform_style, is_public, location_city, location, created_at";
+
+async function optionalViewerId() {
+  try {
+    const header = getRequest()?.headers.get("authorization");
+    if (!header?.startsWith("Bearer ")) return null;
+    const { data, error } = await supabaseAdmin.auth.getClaims(header.slice(7).trim());
+    return error ? null : data?.claims?.sub ?? null;
+  } catch {
+    return null;
+  }
+}
 
 const createSchema = z.object({
   pet_name: z.string().min(1).max(80),
@@ -118,18 +133,19 @@ export const listGardenMemorials = createServerFn({ method: "GET" })
 export const getMemorialBySlug = createServerFn({ method: "GET" })
   .inputValidator((input: { slug: string }) => z.object({ slug: z.string().min(1) }).parse(input))
   .handler(async ({ data }) => {
+    const viewerId = await optionalViewerId();
     const { data: memorial, error } = await supabaseAdmin
       .from("memorials")
-      .select("*")
+      .select(`${PUBLIC_MEMORIAL_FIELDS}, deleted_at`)
       .eq("slug", data.slug)
-      .eq("is_public", true)
       .is("deleted_at", null)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    if (!memorial) return null;
+    if (!memorial || !memorialVisibleTo(memorial, viewerId)) return null;
+    const { deleted_at: _privateDeletionMarker, ...publicMemorial } = memorial;
 
     const [{ data: photos }, { data: candles }, { data: messages }] = await Promise.all([
-      supabaseAdmin.from("memorial_photos").select("*").eq("memorial_id", memorial.id).order("created_at"),
+      supabaseAdmin.from("memorial_photos").select("id, memorial_id, image_url, caption, position, created_at").eq("memorial_id", memorial.id).order("position").order("created_at"),
       supabaseAdmin.from("candles").select("id, lit_by_name, message, created_at").eq("memorial_id", memorial.id).eq("is_hidden", false).order("created_at", { ascending: false }),
       supabaseAdmin.from("messages").select("id, body, author_id, created_at").eq("memorial_id", memorial.id).eq("is_hidden", false).order("created_at", { ascending: false }),
     ]);
@@ -143,7 +159,7 @@ export const getMemorialBySlug = createServerFn({ method: "GET" })
     }
 
     return {
-      memorial,
+      memorial: publicMemorial,
       photos: photos ?? [],
       candles: candles ?? [],
       messages: (messages ?? []).map((m) => ({ ...m, author_name: nameMap[m.author_id] ?? "A friend" })),
@@ -156,7 +172,7 @@ export const listMyMemorials = createServerFn({ method: "GET" })
     const { supabase, userId } = context;
     const { data, error } = await supabase
       .from("memorials")
-      .select("id, slug, pet_name, species, passing_date, hero_image_url, transformed_image_url, created_at")
+      .select("id, slug, pet_name, species, breed, passing_date, hero_image_url, transformed_image_url, is_public, created_at")
       .eq("owner_id", userId)
       .is("deleted_at", null)
       .order("created_at", { ascending: false });
@@ -189,6 +205,7 @@ const updateSchema = z.object({
   passing_date: z.string().nullable().optional(),
   epitaph: z.string().max(200).nullable().optional(),
   story: z.string().max(5000).nullable().optional(),
+  hero_image_url: z.string().url().nullable().optional(),
   is_public: z.boolean(),
   breed: OPTIONAL_STR,
   nickname: OPTIONAL_STR,
@@ -229,6 +246,32 @@ export const updateMemorial = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const listArchivedMemorials = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("memorials")
+      .select("id, slug, pet_name, species, hero_image_url, deleted_at")
+      .eq("owner_id", context.userId)
+      .not("deleted_at", "is", null)
+      .order("deleted_at", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+
+export const restoreMemorial = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("memorials")
+      .update({ deleted_at: null })
+      .eq("id", data.id)
+      .eq("owner_id", context.userId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
 export const deleteMemorial = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { id: string }) =>
@@ -262,11 +305,28 @@ export const listMyMemorialPhotos = createServerFn({ method: "GET" })
     if (!mem) throw new Error("Not your memorial");
     const { data: photos, error } = await supabase
       .from("memorial_photos")
-      .select("id, image_url, caption, created_at")
+      .select("id, image_url, caption, position, created_at")
       .eq("memorial_id", data.memorial_id)
+      .order("position", { ascending: true })
       .order("created_at", { ascending: true });
     if (error) throw new Error(error.message);
     return photos ?? [];
+  });
+
+export const updateMemorialPhoto = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input) => z.object({
+    photo_id: z.string().uuid(),
+    caption: z.string().max(240).nullable().optional(),
+    position: z.number().int().min(0).max(1000),
+  }).parse(input))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("memorial_photos")
+      .update({ caption: data.caption?.trim() || null, position: data.position, updated_at: new Date().toISOString() })
+      .eq("id", data.photo_id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
   });
 
 export const deleteMemorialPhoto = createServerFn({ method: "POST" })

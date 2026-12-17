@@ -22,7 +22,8 @@ import { getMyProfile, updateMyProfile, deleteMyAccount } from "@/lib/profile.fu
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { toast } from "sonner";
-import { Upload, User, KeyRound, AlertTriangle } from "lucide-react";
+import { Upload, User, KeyRound, AlertTriangle, MoonStar } from "lucide-react";
+import { ThemeToggle } from "@/components/site/ThemeProvider";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   component: SettingsPage,
@@ -213,6 +214,16 @@ function SettingsPage() {
         </section>
 
         <section className="rounded-lg border border-border/60 bg-card p-7 soft-shadow">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="flex items-center gap-2 font-display text-2xl text-foreground"><MoonStar className="h-5 w-5 text-primary" /> Appearance</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Choose light or charcoal. Your choice is remembered on this device.</p>
+            </div>
+            <ThemeToggle />
+          </div>
+        </section>
+
+        <section className="rounded-lg border border-border/60 bg-card p-7 soft-shadow">
           <h2 className="font-display text-2xl text-foreground">Account</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Sign out of this device. Your memorials and tributes are kept safe.
@@ -221,8 +232,9 @@ function SettingsPage() {
             variant="outline"
             className="mt-4 rounded-full"
             onClick={async () => {
-              await signOut();
+              await qc.cancelQueries();
               qc.clear();
+              await signOut();
               navigate({ to: "/", replace: true });
             }}
           >
