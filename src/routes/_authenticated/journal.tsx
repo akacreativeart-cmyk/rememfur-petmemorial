@@ -48,7 +48,7 @@ function JournalPage() {
       <h1 className="font-display text-4xl text-foreground">Memory journal</h1>
       <p className="mt-1 text-sm text-muted-foreground">A private space for your thoughts and memories. Only you can see this.</p>
 
-      <div className="mt-7 rounded-3xl border border-border/60 bg-card p-6 soft-shadow">
+      <div className="mt-7 rounded-lg border border-border/60 bg-card p-6 soft-shadow">
         <div className="flex items-center gap-2 text-sage-deep">
           <BookOpen className="h-4 w-4" /> <span className="text-xs uppercase tracking-wider">New entry</span>
         </div>
@@ -63,12 +63,12 @@ function JournalPage() {
 
       <div className="mt-8 space-y-4">
         {(data ?? []).length === 0 && (
-          <p className="rounded-3xl border border-dashed border-border bg-card/60 p-10 text-center text-sm text-muted-foreground">
+          <p className="rounded-lg border border-dashed border-border bg-card/60 p-10 text-center text-sm text-muted-foreground">
             No entries yet. When you're ready, write a sentence — that's enough.
           </p>
         )}
         {(data ?? []).map((e: any) => (
-          <article key={e.id} className="rounded-3xl border border-border/60 bg-card p-6 soft-shadow">
+          <article key={e.id} className="rounded-lg border border-border/60 bg-card p-6 soft-shadow">
             <div className="flex items-start justify-between gap-3">
               <div>
                 {e.title && <h3 className="font-display text-xl text-foreground">{e.title}</h3>}

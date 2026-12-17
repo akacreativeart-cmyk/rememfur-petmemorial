@@ -30,7 +30,7 @@ function About() {
           intro="When we lose a pet, the world often asks us to move on quickly. Rememfur was built to do the opposite — to slow down, to honor what was real, and to give your love a place to live."
         />
 
-        <figure className="my-10 overflow-hidden rounded-3xl border border-border/60 soft-shadow">
+        <figure className="my-10 overflow-hidden rounded-lg border border-border/60 soft-shadow">
           <img src={candleImg} alt="A memorial candle" width={1024} height={1024} loading="lazy" className="w-full" />
         </figure>
 
@@ -52,14 +52,14 @@ function About() {
           every story. Whether your loss was yesterday or twenty years ago, you are welcome here.
         </p>
 
-        <div className="mt-12 rounded-3xl bg-cream/60 p-8 text-center">
+        <div className="mt-12 rounded-lg border border-border bg-secondary p-8 text-center">
           <p className="font-display text-2xl italic text-sage-deep">
             "Love leaves paw prints on the heart."
           </p>
         </div>
 
         <div className="mt-10 text-center">
-          <Link to="/signup" className="inline-flex items-center justify-center rounded-full bg-sage-deep px-6 py-3 text-sm text-primary-foreground hover:bg-sage-deep/90">
+          <Link to="/signup" className="btn-gold-sm">
             Begin a memorial
           </Link>
         </div>

@@ -46,7 +46,7 @@ export function ClaimMemorialPanel({
   if (hasOwner) return null;
 
   return (
-    <section className="mt-10 rounded-3xl border border-[var(--cta)]/30 bg-[color-mix(in_oklab,var(--cta)_7%,transparent)] p-5">
+    <section className="mt-10 rounded-lg border border-[var(--cta)]/30 bg-[color-mix(in_oklab,var(--cta)_7%,transparent)] p-5">
       <div className="flex items-start gap-3">
         <HandHeart className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cta)]" />
         <div className="min-w-0 flex-1">

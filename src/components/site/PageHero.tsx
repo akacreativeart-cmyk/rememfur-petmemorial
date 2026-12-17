@@ -14,23 +14,19 @@ interface PageHeroProps {
 }
 
 /**
- * Unified hero for every page — a torn page from the memory book.
- * Warm paper backdrop, a handwritten chapter mark, optional pinned polaroids.
+ * Unified editorial hero with an optional handwritten note and pinned photos.
+ * Semantic paper surfaces adapt to the selected light or dark theme.
  */
 export function PageHero({ eyebrow, title, intro, handwritten, polaroids, children }: PageHeroProps) {
   return (
-    <section className="dark-scene relative mb-10 overflow-hidden rounded-[2rem] border border-white/15 memory-wall px-6 py-10 text-[#fffaf2] md:px-10 md:py-14">
-      {/* corner tape strips for the storybook feel */}
-      <span aria-hidden className="tape absolute -top-2 left-8 -rotate-6" />
-      <span aria-hidden className="tape absolute -top-2 right-10 rotate-3" />
-
+    <section className="page-hero relative mb-10 overflow-hidden rounded-lg border border-border bg-card px-6 py-10 text-card-foreground md:px-10 md:py-14">
       <div className="relative z-10 max-w-2xl">
-        <div className="font-hand text-lg text-[#e5a8cf]">{eyebrow}</div>
-        <h1 className="mt-2 font-display text-4xl leading-[1.05] text-[#fffaf2] md:text-5xl">{title}</h1>
+        <div className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</div>
+        <h1 className="mt-3 font-display text-4xl leading-[1.08] text-card-foreground md:text-5xl">{title}</h1>
         {handwritten && (
-          <p className="mt-3 font-hand text-2xl text-[#f0bf75]">{handwritten}</p>
+          <p className="mt-3 font-hand text-2xl text-primary">{handwritten}</p>
         )}
-        {intro && <p className="mt-4 max-w-xl text-[#e9ded4]">{intro}</p>}
+        {intro && <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{intro}</p>}
         {children && <div className="mt-6">{children}</div>}
       </div>
 

@@ -92,7 +92,7 @@ function WaitlistFlow({
     <>
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2 font-display text-xl">
-          <Sparkles className="h-4 w-4 text-[#E8B96D]" />
+          <Sparkles className="h-4 w-4 text-primary" />
           {done ? "You're on the list." : "Request early access"}
         </DialogTitle>
         <DialogDescription>
@@ -189,8 +189,8 @@ function ConsoleFlow({
     <>
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2 font-display text-xl">
-          <Heart className="h-4 w-4 text-[#E8B96D]" />
-          {done ? "Your lamp is on its way." : "Console a friend"}
+          <Heart className="h-4 w-4 text-primary" />
+          {done ? "Your message is on its way." : "Console a friend"}
         </DialogTitle>
         <DialogDescription>
           {done
@@ -202,10 +202,11 @@ function ConsoleFlow({
       {!done ? (
         <div className="space-y-3 pt-1">
           <div className="space-y-1.5">
-            <label className="text-xs uppercase tracking-wider text-muted-foreground">
+            <label htmlFor="console-friend-name" className="text-xs uppercase tracking-wider text-muted-foreground">
               Friend's name
             </label>
             <Input
+              id="console-friend-name"
               value={friend}
               onChange={(e) => setFriend(e.target.value)}
               placeholder="e.g. Sam"
@@ -214,10 +215,11 @@ function ConsoleFlow({
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs uppercase tracking-wider text-muted-foreground">
+            <label htmlFor="console-friend-email" className="text-xs uppercase tracking-wider text-muted-foreground">
               Friend's email
             </label>
             <Input
+              id="console-friend-email"
               type="email"
               inputMode="email"
               value={email}
@@ -227,11 +229,12 @@ function ConsoleFlow({
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs uppercase tracking-wider text-muted-foreground">
+            <label htmlFor="console-friend-message" className="text-xs uppercase tracking-wider text-muted-foreground">
               A short message{" "}
               <span className="normal-case tracking-normal text-muted-foreground/70">(optional)</span>
             </label>
             <Textarea
+              id="console-friend-message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="I'm so sorry. Thinking of you and them."

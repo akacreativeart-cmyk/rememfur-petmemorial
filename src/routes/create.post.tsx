@@ -90,7 +90,7 @@ function CreatePostPage() {
         <Link to="/create" className="text-sm text-muted-foreground hover:text-foreground">Cancel</Link>
       </div>
 
-      <div className="mt-6 space-y-4 rounded-3xl border border-border/60 bg-card p-5 soft-shadow">
+      <div className="mt-6 space-y-4 rounded-lg border border-border/60 bg-card p-5 soft-shadow">
         <Textarea
           value={caption}
           onChange={(e) => setCaption(e.target.value)}

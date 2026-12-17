@@ -111,7 +111,7 @@ export function NotificationBell() {
                 const slug = n.memorial?.slug;
                 const petName = n.memorial?.pet_name;
                 const content = (
-                  <div className="flex gap-3 px-4 py-3 hover:bg-cream/40">
+                  <div className="flex gap-3 px-4 py-3 hover:bg-secondary/40">
                     <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--cta)]/10 text-[var(--cta)]">
                       <Icon className="h-4 w-4" />
                     </div>
@@ -158,7 +158,7 @@ export function NotificationBell() {
             </ul>
           )}
         </div>
-        <div className="border-t border-border/60 bg-cream/30 px-4 py-2 text-center">
+        <div className="border-t border-border/60 bg-secondary/30 px-4 py-2 text-center">
           <Link
             to="/notifications"
             onClick={() => setOpen(false)}

@@ -52,7 +52,6 @@ export function MobileTabBar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const reduced = usePrefersReducedMotion();
   const [tapHeart, setTapHeart] = useState(false);
 
   const createTo = user ? "/create" : "/signup";
@@ -94,20 +93,8 @@ export function MobileTabBar() {
                   aria-label="Create a memorial"
                   className="ios-tappable relative flex flex-col items-center justify-center gap-1 pt-2 pb-1.5 text-[10px] font-medium tracking-tight"
                 >
-                  <span className="relative -mt-8 mb-0.5 flex h-16 w-16 items-center justify-center">
-                    {!reduced && (
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute -inset-4 rounded-full"
-                        style={{
-                          background:
-                            "radial-gradient(circle, rgba(255,246,224,0.55) 0%, rgba(255,238,200,0.28) 40%, transparent 72%)",
-                          animation: "candle-halo 3s ease-in-out infinite",
-                          filter: "blur(6px)",
-                        }}
-                      />
-                    )}
-                    <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-1 ring-primary/30">
+                  <span className="relative -mt-6 mb-0.5 flex h-11 w-11 items-center justify-center">
+                    <span className="relative flex h-10 w-10 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm ring-1 ring-primary/30">
                       <PawHeartMorph forceHeart={tapHeart} />
                     </span>
                   </span>

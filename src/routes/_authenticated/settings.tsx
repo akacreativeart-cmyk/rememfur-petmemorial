@@ -127,7 +127,7 @@ function SettingsPage() {
       </p>
 
       <div className="mt-8 space-y-6">
-        <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+        <section className="rounded-lg border border-border/60 bg-card p-7 soft-shadow">
           <h2 className="flex items-center gap-2 font-display text-2xl text-foreground">
             <User className="h-5 w-5 text-sage-deep" /> Profile
           </h2>
@@ -186,7 +186,7 @@ function SettingsPage() {
           )}
         </section>
 
-        <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+        <section className="rounded-lg border border-border/60 bg-card p-7 soft-shadow">
           <h2 className="flex items-center gap-2 font-display text-2xl text-foreground">
             <KeyRound className="h-5 w-5 text-sage-deep" /> Change password
           </h2>
@@ -212,7 +212,7 @@ function SettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+        <section className="rounded-lg border border-border/60 bg-card p-7 soft-shadow">
           <h2 className="font-display text-2xl text-foreground">Account</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             Sign out of this device. Your memorials and tributes are kept safe.
@@ -230,7 +230,7 @@ function SettingsPage() {
           </Button>
         </section>
 
-        <section className="rounded-3xl border border-destructive/30 bg-destructive/5 p-7">
+        <section className="rounded-lg border border-destructive/30 bg-destructive/5 p-7">
           <h2 className="flex items-center gap-2 font-display text-2xl text-foreground">
             <AlertTriangle className="h-5 w-5 text-destructive" /> Close account
           </h2>

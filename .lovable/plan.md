@@ -1,19 +1,19 @@
-# Rememfur / Wabi Creative redesign
+# Rememfur design-only refresh
 
 ## Direction
-Restyle the existing app as a quiet, memorial-first editorial experience: cool ink, slate, mist, moss and midnight blue; Playfair Display for emotional headings and Inter for UI/body. Keep the pinned-photo mechanics, readable handwritten letters, candle photography, both worlds, and theme switching, but remove warm color treatment and ornamental/glossy styling.
+Restyle the existing app as a quiet, memorial-first editorial experience: warm ivory/paper light surfaces, charcoal near-black dark surfaces, restrained lavender accents, serif emotional headings and a clean sans UI. Keep meaningful pet photography, pinned-photo mechanics, readable handwritten letters, candle photography, both worlds and every existing feature. Avoid generic gradients, glassmorphism, decorative clutter and excessive rounded cards.
 
 ## Implementation
-1. Replace the global color/type/shadow/button/form/navigation tokens with an accessible cool Wabi system for light and dark themes; retain legacy class names so existing screens inherit the redesign.
-2. Restyle the shared header, mobile navigation, page heroes, footer, dialogs, cards and feed/community surfaces without changing their actions or data flow.
-3. Refine the existing concept-led homepage around one clear memorial journey, calmer supporting actions, secondary keepsakes, and consistent cool-toned imagery.
-4. Add a restrained scroll-driven mist/rainbow/meadow reveal using layered artwork and small pet silhouettes; use transform/opacity only, preserve normal scrolling, and provide a static reduced-motion state.
-5. Keep every existing route, authentication flow, server function, integration, database table and interactive feature intact. No schema or production-data changes.
+1. Replace global color/type/spacing/shadow/button/form/navigation tokens with accessible light and dark themes; persist the existing theme choice.
+2. Restyle shared header, compact mobile navigation, page heroes, footer, dialogs, cards and community surfaces without changing actions or data flow.
+3. Refine the existing concept-led homepage around the memorial journey, with Consolations, digital cards, keepsakes, supportive messages and grief support remaining visible and usable.
+4. Keep community, pet profiles, memories/timeline, galleries, candles, Paws, badges, sharing and marketplace functionality intact. No schema, integration, route or backend changes.
+5. Where it fits the existing homepage, use a restrained scroll reveal with the existing meadow/sky assets; provide a static reduced-motion state and never obstruct content.
 
 ## Verification
-- Run the available build/type checks and inspect the preview logs.
-- Exercise the homepage, memorial creation, memorial view, garden, community and authentication screens at phone and desktop sizes in both themes where practical.
-- Verify primary links/actions still work, no horizontal overflow appears, and reduced-motion disables parallax animation.
+- Run the available build/type checks and inspect preview logs.
+- Exercise the homepage, memorial creation, memorial view, garden, community, Consolations and authentication screens at phone and desktop sizes in both themes.
+- Verify primary links/actions still work and no horizontal overflow appears.
 
 ## Notes
-The existing pinned-photo tilt and handwritten notes remain; only colors/materials move into the cool palette. Imagery will use consistent cool grading and new artwork only if it improves the existing composition.
+Only tightly scoped UI, navigation, theme and responsive changes. Existing functionality and production data remain untouched.

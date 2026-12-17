@@ -148,17 +148,17 @@ export function TheirSky({ petName, passingDate, location, memorialUrl, species,
   }, []);
 
   return (
-    <section className="rounded-3xl border border-[var(--gold2)] bg-[var(--surface1)] p-7 soft-shadow">
+    <section className="rounded-lg border border-border bg-card p-7">
       {eyebrow && (
-        <p className="text-[11px] uppercase tracking-[0.28em] text-amber-200/70">{eyebrow}</p>
+        <p className="text-[11px] uppercase tracking-[0.28em] text-primary">{eyebrow}</p>
       )}
       <h2 className="mt-2 font-display text-2xl text-foreground">{constellation.name}</h2>
-      <p className="mt-1 text-xs text-white/50">The constellation that hung over you that night.</p>
+      <p className="mt-1 text-xs text-muted-foreground">The constellation that hung over you that night.</p>
 
       <button
         type="button"
         onClick={triggerPulse}
-        className="mt-5 block aspect-square w-full max-w-md rounded-2xl bg-gradient-to-b from-[#0a0e1f] to-[#05070f] ring-1 ring-white/10"
+        className="dark-scene mt-5 block aspect-square w-full max-w-md rounded-lg bg-[var(--night)] ring-1 ring-white/10"
         aria-label={`Tap to feel ${constellation.name}`}
       >
         <svg
@@ -169,17 +169,17 @@ export function TheirSky({ petName, passingDate, location, memorialUrl, species,
           <defs>
             <radialGradient id="tsSiriusGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#fff8d6" stopOpacity="0.85" />
-              <stop offset="60%" stopColor="#d4b378" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#d4b378" stopOpacity="0" />
+              <stop offset="60%" stopColor="#c8b8d4" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#c8b8d4" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="tsSirius" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="60%" stopColor="#ffe9b0" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#d4b378" stopOpacity="0" />
+              <stop offset="60%" stopColor="#e5dbea" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#c8b8d4" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          <g className="ts-lines" stroke="#d4b378" strokeOpacity="0.55" strokeWidth="0.4" strokeLinecap="round" fill="none">
+          <g className="ts-lines" stroke="#c8b8d4" strokeOpacity="0.55" strokeWidth="0.4" strokeLinecap="round" fill="none">
             {constellation.lines.map(([ai, bi], i) => {
               const A = constellation.stars[ai];
               const B = constellation.stars[bi];

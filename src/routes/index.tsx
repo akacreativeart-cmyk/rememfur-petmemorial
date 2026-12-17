@@ -23,7 +23,6 @@ import bridgeSkyImg from "@/assets/bridge-sky.jpg";
 import lifeServicesImg from "@/assets/life-services.jpg";
 import lifeLifestyleImg from "@/assets/life-lifestyle.jpg";
 import lifeAdoptionImg from "@/assets/life-adoption.jpg";
-import memorialEditorialHero from "@/assets/memorial-editorial-hero.jpg";
 import nightVigilDog from "@/assets/night-vigil-dog.jpg";
 
 // Real photography from Unsplash for the Life world — warm, real moments.
@@ -426,36 +425,10 @@ function HomePage() {
   const primaryCandle = (label?: string) => buildCandle(label, "gold");
   const secondaryCandle = (label?: string) => buildCandle(label, "quiet");
 
-  // Palette variables scoped to the wrapper (do NOT bleed globally)
-  const memoryVars: CSSProperties = {
-    ["--w-bg" as string]: "#FBF7F2",
-    ["--w-ink" as string]: "#2C2422",
-    ["--w-muted" as string]: "#746865",
-    ["--w-accent" as string]: "#6D3F62",
-    ["--w-accent-2" as string]: "#8A5A7D",
-    ["--w-hair" as string]: "rgba(109,63,98,0.18)",
-    ["--w-card-1" as string]: "#FFFDFC",
-    ["--w-card-2" as string]: "#F4ECE8",
-    ["--w-kind" as string]: "#71856E",
-  };
-  const lifeVars: CSSProperties = {
-    ["--w-bg" as string]: "radial-gradient(130% 90% at 50% 0%, #F4E9D8, #EAD9BE 62%)",
-    ["--w-ink" as string]: "#3A2C1C",
-    ["--w-muted" as string]: "rgba(58,44,28,0.62)",
-    ["--w-accent" as string]: "#A8641C",
-    ["--w-accent-2" as string]: "#C9852F",
-    ["--w-hair" as string]: "rgba(168,100,28,0.3)",
-    ["--w-card-1" as string]: "#FFFDF7",
-    ["--w-card-2" as string]: "#F6ECD8",
-    ["--w-kind" as string]: "#5C9A6E",
-  };
   const wrapperStyle: CSSProperties = {
-    ...(mode === "life" ? lifeVars : memoryVars),
-    // In memory mode the wrapper stays transparent so the fixed cosmos layer
-    // (stars + shooting stars, painted at z-index -10) is actually visible.
-    background: "var(--w-bg)",
-    color: "var(--w-ink)",
-    transition: reduced ? "none" : "background 1.1s ease, color 1.1s ease",
+    background: "var(--background)",
+    color: "var(--foreground)",
+    transition: reduced ? "none" : "background-color 300ms ease, color 300ms ease",
   };
 
   return (
@@ -539,7 +512,7 @@ function HomePage() {
 function Hero({ secondaryCandle, onLastLetter }: { secondaryCandle: ReactNode; onLastLetter?: () => void }) {
   return (
     <section className="concept-home-hero relative isolate overflow-hidden px-5 py-16 md:px-8 md:py-24" aria-label="Rememfur — your memory keeper">
-      <img src={memorialEditorialHero} alt="A golden retriever resting among wildflowers in warm evening light" className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" width={1408} height={1104} fetchPriority="high" />
+      <img src={polaroidDogCat.url} alt="A dog and cat resting together in the grass" className="absolute inset-0 -z-20 h-full w-full object-cover object-[62%_center]" fetchPriority="high" />
       <div className="concept-home-wash absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-[1100px]">
         <div className="max-w-xl">
@@ -831,34 +804,21 @@ function RailSection({
 function RailCardView({ card, section }: { card: RailCard; section: string }) {
   const { title, desc, Icon, highlight } = card;
 
-  const outerBg = highlight
-    ? "linear-gradient(160deg, rgba(143,199,158,.4), rgba(143,199,158,.05) 42%, transparent)"
-    : "linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.02) 40%, transparent)";
-  const innerBg = highlight
-    ? "linear-gradient(165deg,#152a20,#0e1c16 62%,#0b1611)"
-    : "linear-gradient(165deg,#151f36,#0b1024 62%,#0a0f20)";
-  const iconBg = highlight
-    ? "radial-gradient(circle at 40% 35%, rgba(143,199,158,.28), rgba(143,199,158,.06))"
-    : "radial-gradient(circle at 40% 35%, rgba(232,185,109,.22), rgba(232,185,109,.05))";
-  const iconShadow = highlight
-    ? "inset 0 0 0 1px rgba(143,199,158,.4), 0 0 22px -8px rgba(143,199,158,.55)"
-    : "inset 0 0 0 1px rgba(232,185,109,.28), 0 0 22px -8px rgba(232,185,109,.5)";
-  const iconStroke = highlight ? "#8FC79E" : "#E8B96D";
+  const outerBg = "var(--border)";
+  const innerBg = "var(--card)";
+  const iconBg = "var(--secondary)";
+  const iconShadow = "none";
+  const iconStroke = highlight ? "var(--sage-deep)" : "var(--primary)";
 
   return (
     <div
-      className="w-[248px] shrink-0 rounded-[20px] p-px transition duration-[400ms] hover:-translate-y-1"
+      className="w-[248px] shrink-0 rounded-lg p-px transition duration-300 hover:-translate-y-1"
       style={{ background: outerBg }}
     >
       <div
-        className="dark-scene relative flex h-full flex-col overflow-hidden rounded-[19px] px-[22px] pb-[22px] pt-6"
+        className="relative flex h-full flex-col overflow-hidden rounded-lg px-[22px] pb-[22px] pt-6 text-card-foreground"
         style={{ background: innerBg }}
       >
-        {/* faint cosmic stars */}
-        <span className="pointer-events-none absolute right-4 top-3 h-[2px] w-[2px] rounded-full bg-white/40" />
-        <span className="pointer-events-none absolute right-9 top-6 h-[2px] w-[2px] rounded-full bg-white/40" />
-        <span className="pointer-events-none absolute right-6 top-10 h-[2px] w-[2px] rounded-full bg-white/40" />
-
         {highlight && (
           <span
             className="pointer-events-none absolute z-10 font-medium uppercase"
@@ -884,9 +844,9 @@ function RailCardView({ card, section }: { card: RailCard; section: string }) {
           <Icon width={24} height={24} strokeWidth={1.5} style={{ stroke: iconStroke }} />
         </div>
 
-        <h3 className="font-display text-[22px] leading-tight text-white">{title}</h3>
+        <h3 className="font-display text-[22px] leading-tight text-card-foreground">{title}</h3>
         <p
-          className="mt-2 flex-1 text-[13px] text-white/55"
+          className="mt-2 flex-1 text-[13px] text-muted-foreground"
           style={{ lineHeight: 1.62, minHeight: 62 }}
         >
           {desc}
@@ -923,9 +883,8 @@ function WorldToggle({ mode, setMode, reduced }: { mode: WorldMode; setMode: (m:
         aria-label="Choose a world"
         className="relative flex w-[300px] rounded-full p-1 shadow-[0_8px_24px_-18px_rgba(61,42,54,0.45)] md:w-[340px]"
         style={{
-          background: "rgba(255,253,252,0.74)",
-          border: `1px solid ${isLife ? "rgba(168,100,28,0.28)" : "rgba(109,63,98,0.2)"}`,
-          backdropFilter: "blur(10px)",
+          background: "var(--card)",
+          border: "1px solid var(--border)",
         }}
       >
         {/* Sliding indicator */}
@@ -935,10 +894,8 @@ function WorldToggle({ mode, setMode, reduced }: { mode: WorldMode; setMode: (m:
           style={{
             transform: isLife ? "translateX(100%)" : "translateX(0%)",
             transition: reduced ? "none" : "transform 0.55s cubic-bezier(.4,0,.2,1), background 0.55s ease",
-            background: isLife
-              ? "linear-gradient(180deg,#E7C79A,#C9852F)"
-              : "linear-gradient(145deg,#7A496F,#603555)",
-            boxShadow: isLife ? "0 6px 18px -8px rgba(201,133,47,0.5)" : "0 8px 20px -10px rgba(109,63,98,0.65)",
+            background: "var(--primary)",
+            boxShadow: "none",
           }}
         />
         {[
@@ -955,9 +912,7 @@ function WorldToggle({ mode, setMode, reduced }: { mode: WorldMode; setMode: (m:
               onClick={() => setMode(key)}
               className="relative z-[1] flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[11.5px] font-medium transition md:gap-2 md:px-4 md:text-[13px]"
               style={{
-                color: active
-                  ? (isLife ? "#2C2422" : "#fffaf6")
-                  : (isLife ? "rgba(58,44,28,0.7)" : "#746865"),
+                color: active ? "var(--primary-foreground)" : "var(--muted-foreground)",
               }}
             >
               <Icon className="h-3.5 w-3.5" strokeWidth={2} />
@@ -968,7 +923,7 @@ function WorldToggle({ mode, setMode, reduced }: { mode: WorldMode; setMode: (m:
       </div>
       <p
         className="mt-3 text-center font-display italic text-[13px] md:text-[14px]"
-        style={{ color: isLife ? "rgba(58,44,28,0.7)" : "#746865" }}
+        style={{ color: "var(--muted-foreground)" }}
       >
         {isLife
           ? "An ecosystem for the ones still by our side"
@@ -1001,7 +956,7 @@ function DawnBg({ mode, reduced }: { mode: WorldMode; reduced: boolean }) {
   const active = mode === "life";
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-0"
+      className="dawn-bg pointer-events-none fixed inset-0 z-0"
       aria-hidden
       style={{
         opacity: active ? 1 : 0,
@@ -1339,12 +1294,12 @@ function AccessBundle() {
 function BetaBand({ onOpen }: { onOpen: () => void }) {
   return (
     <section id="console" className="relative scroll-mt-20 px-[18px] py-10 md:px-8 md:py-14">
-      <div className="mx-auto grid max-w-[1000px] overflow-hidden rounded-[22px] border border-border bg-card shadow-sm md:grid-cols-2">
+      <div className="mx-auto grid max-w-[1000px] overflow-hidden rounded-lg border border-border bg-card md:grid-cols-2">
         <div className="relative h-[240px] md:h-auto">
           <img src={polaroidDogCat.url} alt="A dog and cat cuddling together in the grass" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
         </div>
         <div className="flex flex-col items-center p-6 text-center md:items-start md:p-10 md:text-left">
-          <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">When someone you love is grieving</span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Consolations · when someone you love is grieving</span>
           <h3 className="mt-3 font-display leading-[1.15] text-card-foreground" style={{ fontSize: "clamp(24px, 5.6vw, 34px)" }}>
             Be there for them.
           </h3>

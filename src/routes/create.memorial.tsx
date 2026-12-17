@@ -302,7 +302,7 @@ function CreatePage() {
       <div className="mx-auto max-w-2xl px-5">
         <Stepper step={step} />
 
-        <div className="mt-8 rounded-3xl border border-border/60 bg-card/80 p-6 shadow-sm md:p-10">
+        <div className="mt-8 rounded-lg border border-border/60 bg-card/80 p-6 shadow-sm md:p-10">
           {step === 0 && (
             <StepWho
               petName={petName} setPetName={setPetName}
@@ -641,7 +641,7 @@ function StepPhoto({
         <button
           type="button"
           onClick={onPickClick}
-          className={`group flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed p-8 transition ${
+          className={`group flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-8 transition ${
             heroPreviewUrl
               ? "border-[var(--cta)]/60 bg-[var(--cta)]/5"
               : "border-border hover:border-[var(--cta)]/60 hover:bg-muted/40"
@@ -671,7 +671,7 @@ function StepPhoto({
         <button
           type="button"
           onClick={onLampOnly}
-          className={`flex flex-col items-center justify-center gap-3 rounded-3xl border-2 p-8 transition ${
+          className={`flex flex-col items-center justify-center gap-3 rounded-lg border-2 p-8 transition ${
             lampOnly
               ? "border-[var(--cta)]/60 bg-[var(--cta)]/5"
               : "border-border hover:border-[var(--cta)]/60 hover:bg-muted/40"
@@ -807,7 +807,7 @@ function choiceClass(active: boolean) {
 
 function aspectPillClass(active: boolean) {
   return `rounded-full border px-4 py-1.5 text-[12px] uppercase tracking-[0.16em] transition ${
-    active ? "border-[#E8B96D] bg-[#E8B96D]/15 text-[#E8B96D]" : "border-white/20 text-white/70 hover:bg-white/5"
+    active ? "border-[var(--night-lavender)] bg-[var(--night-lavender)]/15 text-[var(--night-lavender)]" : "border-white/20 text-white/70 hover:bg-white/5"
   }`;
 }
 

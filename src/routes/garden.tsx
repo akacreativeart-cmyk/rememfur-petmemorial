@@ -78,13 +78,13 @@ function GardenPage() {
                 {f.label}
               </button>
             ))}
-            <div className="ml-auto flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5">
+            <div className="flex w-full min-w-0 items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 sm:ml-auto sm:w-auto">
               <Search className="h-4 w-4 text-primary" />
               <Input
                 placeholder="Search by name…"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                className="h-7 border-0 bg-transparent text-foreground placeholder:text-muted-foreground focus-visible:ring-0"
+                className="h-7 min-w-0 flex-1 border-0 bg-transparent text-foreground placeholder:text-muted-foreground focus-visible:ring-0 sm:w-48"
               />
             </div>
           </div>
@@ -94,11 +94,11 @@ function GardenPage() {
           {isLoading ? (
             <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-muted" />
+                <div key={i} className="aspect-[3/4] animate-pulse rounded-lg bg-muted" />
               ))}
             </div>
           ) : (data?.length ?? 0) === 0 ? (
-            <div className="rounded-3xl border border-dashed border-border bg-card/60 p-16 text-center">
+            <div className="rounded-lg border border-dashed border-border bg-card/60 p-16 text-center">
               <p className="font-display text-2xl text-foreground">The garden is just beginning.</p>
               <p className="mt-2 text-muted-foreground">Be the first to plant a memory.</p>
               <Link to="/signup" className="mt-6 inline-block">

@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 // Shared semantic buttons: each variant adapts to dark memorial scenes and warm pages.
 const buttonVariants = cva(
   [
-    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold cursor-pointer select-none",
-    "uppercase tracking-[0.18em] antialiased",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold cursor-pointer select-none",
+    "uppercase tracking-[0.08em] antialiased",
     "transition-[background-color,color,transform,opacity,box-shadow] duration-200 ease-out active:scale-[0.97]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_oklab,var(--cta)_60%,transparent)]",
     "disabled:pointer-events-none disabled:opacity-40",

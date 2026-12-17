@@ -23,10 +23,12 @@ export function SiteHeader() {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const isAdmin = useIsAdmin();
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopOpen, setDesktopOpen] = useState(false);
 
-  const navItems: { to: string; label: string; icon: any }[] = [
+  const navItems: { to: string; label: string; icon: any; hash?: string }[] = [
     { to: "/", label: "Home", icon: Home },
+    { to: "/", hash: "console", label: "Consolations", icon: HeartHandshake },
     { to: "/garden", label: "Memory Garden", icon: Flower2 },
     { to: "/community", label: "Community", icon: Users },
     { to: "/marketplace", label: "Marketplace", icon: ShoppingBag },
@@ -47,8 +49,9 @@ export function SiteHeader() {
       ]
     : [];
 
-  const desktopNav: { to: string; label: string }[] = [
+  const desktopNav: { to: string; label: string; hash?: string }[] = [
     { to: "/", label: "Home" },
+    { to: "/", hash: "console", label: "Consolations" },
     { to: "/garden", label: "Garden" },
     { to: "/community", label: "Feed" },
     { to: "/marketplace", label: "Shop" },
@@ -59,11 +62,11 @@ export function SiteHeader() {
 
   return (
     <header
-      className="platform-header sticky top-0 z-40 border-b border-border bg-background/95 text-foreground shadow-sm backdrop-blur-xl"
+      className="platform-header sticky top-0 z-40 border-b border-border bg-background text-foreground"
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
       {/* Mobile header */}
-      <div className="mx-auto flex h-[54px] max-w-md items-center justify-between gap-2 px-5 md:hidden">
+      <div className="mx-auto flex h-[54px] max-w-md items-center justify-between gap-2 px-5 lg:hidden">
         <div className="flex min-w-0 items-center gap-2">
           {!isHome ? (
             <button
@@ -101,7 +104,7 @@ export function SiteHeader() {
             </Link>
           )}
 
-          <Sheet open={open} onOpenChange={setOpen}>
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <button
                 aria-label="Open menu"
@@ -112,27 +115,28 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="flex w-[86vw] max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-white/10 text-white"
+              aria-describedby={undefined}
+              className="editorial-sheet flex w-[86vw] max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-border text-foreground"
               style={{
                 paddingTop: "calc(env(safe-area-inset-top) + 1.5rem)",
                 paddingBottom: "calc(env(safe-area-inset-bottom) + 6rem)",
-                background: "linear-gradient(180deg,#0B1122,#080d1f)",
               }}
             >
               <SheetHeader className="text-left">
-                <SheetTitle className="brand-wordmark text-2xl text-white">rememfur</SheetTitle>
-                <p className="font-hand text-lg text-[#E8B96D]/80">a sanctuary, always open</p>
+                <SheetTitle className="brand-wordmark text-2xl text-foreground">rememfur</SheetTitle>
+                <p className="font-hand text-lg text-primary/80">a sanctuary, always open</p>
               </SheetHeader>
 
               <nav className="mt-6 space-y-1">
-                {navItems.map(({ to, label, icon: Icon }) => (
+                {navItems.map(({ to, label, icon: Icon, hash }) => (
                   <Link
-                    key={to}
+                    key={`${to}${hash ?? ""}`}
                     to={to}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                    hash={hash}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                   >
-                    <Icon className="h-5 w-5 text-[#E8B96D]" />
+                    <Icon className="h-5 w-5 text-primary" />
                     {label}
                   </Link>
                 ))}
@@ -140,26 +144,26 @@ export function SiteHeader() {
 
               {authItems.length > 0 && (
                 <>
-                  <div className="my-4 h-px bg-white/10" />
+                  <div className="my-4 h-px bg-muted" />
                   <nav className="space-y-1">
                     {authItems.map(({ to, label, icon: Icon }) => (
                       <a
                         key={to}
                         href={to}
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
-                        <Icon className="h-5 w-5 text-[#E8B96D]" />
+                        <Icon className="h-5 w-5 text-primary" />
                         {label}
                       </a>
                     ))}
                     {isAdmin && (
                       <a
                         href="/admin"
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
-                        <ShieldCheck className="h-5 w-5 text-[#E8B96D]" />
+                        <ShieldCheck className="h-5 w-5 text-primary" />
                         Admin · Moderation
                       </a>
                     )}
@@ -167,23 +171,23 @@ export function SiteHeader() {
                 </>
               )}
 
-              <div className="my-4 h-px bg-white/10" />
+              <div className="my-4 h-px bg-muted" />
               <div className="space-y-1">
                 <button
                   type="button"
-                  onClick={() => { setOpen(false); window.dispatchEvent(new CustomEvent("rememfur:open-install")); }}
-                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-white/85 hover:bg-white/5"
+                  onClick={() => { setMobileOpen(false); window.dispatchEvent(new CustomEvent("rememfur:open-install")); }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-foreground/80 hover:bg-muted"
                 >
-                  <Download className="h-5 w-5 text-[#E8B96D]" />
+                  <Download className="h-5 w-5 text-primary" />
                   Add Rememfur to your home screen
                 </button>
                 <FeedbackDialog
                   trigger={
                     <button
                       type="button"
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-white/85 hover:bg-white/5"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-foreground/80 hover:bg-muted"
                     >
-                      <MessageSquare className="h-5 w-5 text-[#E8B96D]" />
+                      <MessageSquare className="h-5 w-5 text-primary" />
                       Share feedback
                     </button>
                   }
@@ -194,14 +198,14 @@ export function SiteHeader() {
                 <div className="mt-4 grid gap-2">
                   <Link
                     to="/login"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white/85 hover:bg-white/10"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center justify-center rounded-full border border-border bg-secondary px-4 py-2.5 text-sm font-medium text-foreground/80 hover:bg-muted"
                   >
                     Log in
                   </Link>
                   <Link
                     to="/signup"
-                    onClick={() => setOpen(false)}
+                    onClick={() => setMobileOpen(false)}
                     className="btn-gold-sm w-full"
                   >
                     Create a free account
@@ -209,8 +213,8 @@ export function SiteHeader() {
                 </div>
               )}
 
-              <div className="mt-6 rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10">
-                <p className="font-hand text-lg text-white/80">
+              <div className="mt-6 rounded-2xl bg-secondary p-4 ring-1 ring-border">
+                <p className="font-hand text-lg text-foreground/80">
                   "Grief is love with nowhere to go. Here, it has somewhere to go."
                 </p>
               </div>
@@ -220,7 +224,7 @@ export function SiteHeader() {
       </div>
 
       {/* Desktop header */}
-      <div className="mx-auto hidden h-16 max-w-[1200px] items-center justify-between gap-2 px-4 md:flex lg:gap-6 lg:px-8">
+      <div className="mx-auto hidden h-16 max-w-[1200px] items-center justify-between gap-2 px-4 lg:flex lg:gap-6 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2">
           <img src={logo} alt="Rememfur" width={32} height={32} className="header-logo h-8 w-8" />
           <span className="brand-wordmark text-xl">rememfur</span>
@@ -229,12 +233,13 @@ export function SiteHeader() {
 
         <nav className="flex min-w-0 items-center gap-0.5 lg:gap-1">
           {desktopNav.map((item) => {
-            const active = isActive(item.to);
+            const active = item.hash ? false : isActive(item.to);
             return (
               <Link
-                key={item.to}
+                key={item.label}
                 to={item.to}
-                className={`whitespace-nowrap rounded-full px-2 py-1.5 text-[13px] transition lg:px-3.5 lg:text-sm ${
+                hash={item.hash}
+                className={`whitespace-nowrap rounded-md px-2 py-1.5 text-[13px] transition lg:px-3.5 lg:text-sm ${
                   active
                     ? "bg-muted text-primary"
                     : "text-foreground/75 hover:bg-muted hover:text-foreground"
@@ -273,7 +278,7 @@ export function SiteHeader() {
               Log in
             </Link>
           )}
-          <Sheet open={open} onOpenChange={setOpen}>
+          <Sheet open={desktopOpen} onOpenChange={setDesktopOpen}>
             <SheetTrigger asChild>
               <button
                 aria-label="Open menu"
@@ -284,68 +289,70 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="flex w-[380px] max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-white/10 text-white"
-              style={{ paddingTop: "1.5rem", paddingBottom: "2rem", background: "linear-gradient(180deg,#0B1122,#080d1f)" }}
+              aria-describedby={undefined}
+              className="editorial-sheet flex w-[380px] max-w-sm flex-col overflow-y-auto overscroll-contain border-l border-border text-foreground"
+              style={{ paddingTop: "1.5rem", paddingBottom: "2rem" }}
             >
               <SheetHeader className="text-left">
-                <SheetTitle className="brand-wordmark text-2xl text-white">rememfur</SheetTitle>
-                <p className="font-hand text-lg text-[#E8B96D]/80">a sanctuary, always open</p>
+                <SheetTitle className="brand-wordmark text-2xl text-foreground">rememfur</SheetTitle>
+                <p className="font-hand text-lg text-primary/80">a sanctuary, always open</p>
               </SheetHeader>
               <nav className="mt-6 space-y-1">
-                {navItems.map(({ to, label, icon: Icon }) => (
+                {navItems.map(({ to, label, icon: Icon, hash }) => (
                   <Link
-                    key={to}
+                    key={`${to}${hash ?? ""}`}
                     to={to}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                    hash={hash}
+                    onClick={() => setDesktopOpen(false)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                   >
-                    <Icon className="h-5 w-5 text-[#E8B96D]" />
+                    <Icon className="h-5 w-5 text-primary" />
                     {label}
                   </Link>
                 ))}
               </nav>
               {authItems.length > 0 && (
                 <>
-                  <div className="my-4 h-px bg-white/10" />
+                  <div className="my-4 h-px bg-muted" />
                   <nav className="space-y-1">
                     {authItems.map(({ to, label, icon: Icon }) => (
                       <a
                         key={to}
                         href={to}
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                        onClick={() => setDesktopOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
-                        <Icon className="h-5 w-5 text-[#E8B96D]" />
+                        <Icon className="h-5 w-5 text-primary" />
                         {label}
                       </a>
                     ))}
                     {isAdmin && (
                       <a
                         href="/admin"
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                        onClick={() => setDesktopOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-foreground/80 hover:bg-muted"
                       >
-                        <ShieldCheck className="h-5 w-5 text-[#E8B96D]" />
+                        <ShieldCheck className="h-5 w-5 text-primary" />
                         Admin · Moderation
                       </a>
                     )}
                   </nav>
                 </>
               )}
-              <div className="my-4 h-px bg-white/10" />
+              <div className="my-4 h-px bg-muted" />
               <div className="space-y-1">
                 <button
                   type="button"
-                  onClick={() => { setOpen(false); window.dispatchEvent(new CustomEvent("rememfur:open-install")); }}
-                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-white/85 hover:bg-white/5"
+                  onClick={() => { setDesktopOpen(false); window.dispatchEvent(new CustomEvent("rememfur:open-install")); }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-foreground/80 hover:bg-muted"
                 >
-                  <Download className="h-5 w-5 text-[#E8B96D]" />
+                  <Download className="h-5 w-5 text-primary" />
                   Add Rememfur to your home screen
                 </button>
                 <FeedbackDialog
                   trigger={
-                    <button type="button" className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-white/85 hover:bg-white/5">
-                      <MessageSquare className="h-5 w-5 text-[#E8B96D]" />
+                    <button type="button" className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-base text-foreground/80 hover:bg-muted">
+                      <MessageSquare className="h-5 w-5 text-primary" />
                       Share feedback
                     </button>
                   }

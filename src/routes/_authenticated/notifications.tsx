@@ -73,7 +73,7 @@ function NotificationsPage() {
         )}
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-3xl border border-border/60 bg-card soft-shadow">
+      <div className="mt-8 overflow-hidden rounded-lg border border-border/60 bg-card soft-shadow">
         {isLoading ? (
           <div className="space-y-1 p-4">
             {[...Array(4)].map((_, i) => (
@@ -86,7 +86,7 @@ function NotificationsPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cream/60 text-muted-foreground">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-secondary/60 text-muted-foreground">
               <Bell className="h-6 w-6" />
             </div>
             <p className="mt-4 font-display text-2xl text-foreground">Quiet for now</p>
@@ -103,7 +103,7 @@ function NotificationsPage() {
               const slug = n.memorial?.slug;
               const petName = n.memorial?.pet_name;
               const content = (
-                <div className={`flex gap-3 px-5 py-4 transition ${n.read_at ? "" : "bg-amber-400/5"} hover:bg-cream/40`}>
+                <div className={`flex gap-3 px-5 py-4 transition ${n.read_at ? "" : "bg-accent/40"} hover:bg-secondary/40`}>
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--cta)]/10 text-[var(--cta)]">
                     <Icon className="h-4 w-4" />
                   </div>

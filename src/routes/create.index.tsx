@@ -40,7 +40,7 @@ function CreateChooser() {
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         <Link
           to="/create/memorial"
-          className="group flex flex-col rounded-3xl border border-primary/30 bg-card p-7 shadow-sm transition hover:border-primary"
+          className="group flex flex-col rounded-lg border border-primary/30 bg-card p-7 shadow-sm transition hover:border-primary"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/30">
             <Heart className="h-5 w-5" />
@@ -56,7 +56,7 @@ function CreateChooser() {
 
         <Link
           to="/create/post"
-          className="group flex flex-col rounded-3xl border border-border/60 bg-card p-7 transition hover:border-sage/50 shadow-sm"
+          className="group flex flex-col rounded-lg border border-border/60 bg-card p-7 transition hover:border-sage/50 shadow-sm"
         >
           <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage/15 text-sage-deep ring-1 ring-sage/30">
             <MessageSquare className="h-5 w-5" />

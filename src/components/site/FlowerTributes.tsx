@@ -66,9 +66,9 @@ export function FlowerTributes({ memorialId, petName }: { memorialId: string; pe
   const glyphFor = (id: string) => FLOWERS.find((f) => f.id === id)?.glyph ?? "🌸";
 
   return (
-    <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+    <section className="rounded-lg border border-border bg-card p-7">
       <h2 className="flex items-center gap-2 font-display text-2xl text-foreground">
-        <Flower2 className="h-5 w-5 text-amber-200" /> Leave flowers
+        <Flower2 className="h-5 w-5 text-primary" /> Leave flowers
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
         A quiet gesture — lay a flower at {petName}&apos;s memorial.
@@ -110,7 +110,7 @@ export function FlowerTributes({ memorialId, petName }: { memorialId: string; pe
         </div>
       ) : (
         <p className="mt-4 text-sm text-muted-foreground">
-          <Link to="/login" className="text-amber-200 hover:underline">Sign in</Link> to leave flowers.
+          <Link to="/login" className="text-primary hover:underline">Sign in</Link> to leave flowers.
         </p>
       )}
 
@@ -119,7 +119,7 @@ export function FlowerTributes({ memorialId, petName }: { memorialId: string; pe
           <li className="text-sm italic text-muted-foreground">No flowers yet — be the first.</li>
         )}
         {flowers.map((f) => (
-          <li key={f.id} className="flex gap-3 rounded-2xl bg-white/[0.04] p-4">
+          <li key={f.id} className="flex gap-3 rounded-md bg-muted/50 p-4">
             <span aria-hidden className="text-2xl leading-none">{glyphFor(f.flower)}</span>
             <div className="min-w-0">
               <div className="text-xs text-muted-foreground">

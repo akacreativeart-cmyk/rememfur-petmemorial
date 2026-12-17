@@ -150,7 +150,7 @@ function EditMemorialPage() {
         </div>
       </div>
 
-      <div className="mt-8 rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+      <div className="mt-8 rounded-lg border border-border/60 bg-card p-7 soft-shadow">
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <Label htmlFor="pn">Their name</Label>
@@ -185,7 +185,7 @@ function EditMemorialPage() {
             <Label htmlFor="st">Their story</Label>
             <Textarea id="st" rows={6} value={story} onChange={(e) => setStory(e.target.value)} />
           </div>
-          <div className="md:col-span-2 flex items-center justify-between rounded-2xl bg-cream/60 p-4">
+          <div className="md:col-span-2 flex items-center justify-between rounded-2xl bg-secondary/60 p-4">
             <div>
               <div className="text-sm font-medium text-foreground">Public memorial</div>
               <div className="text-xs text-muted-foreground">
@@ -215,7 +215,7 @@ function EditMemorialPage() {
             </label>
           </div>
           {photos.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-dashed border-border bg-cream/40 p-8 text-center text-sm text-muted-foreground">
+            <div className="mt-4 rounded-2xl border border-dashed border-border bg-secondary/40 p-8 text-center text-sm text-muted-foreground">
               <ImagePlus className="mx-auto h-6 w-6 opacity-70" />
               <p className="mt-2">No gallery photos yet. Add a favorite moment.</p>
             </div>

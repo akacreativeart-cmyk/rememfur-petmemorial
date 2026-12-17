@@ -144,7 +144,7 @@ export function PostCard({ post }: { post: FeedPost }) {
   const initials = (post.author_name || "?").split(/\s+/).map((s) => s[0]).slice(0, 2).join("").toUpperCase();
 
   return (
-    <article className="overflow-hidden rounded-[18px] border border-border bg-card px-4 py-4 soft-shadow transition hover:border-primary/25">
+    <article className="overflow-hidden rounded-lg border border-border bg-card px-4 py-5 transition hover:border-primary/35 md:px-5">
       <div className="flex gap-3">
         <Link to="/u/$userId" params={{ userId: post.author_id }} className="shrink-0">
           <Avatar className="h-10 w-10">
@@ -189,7 +189,7 @@ export function PostCard({ post }: { post: FeedPost }) {
           <Link
             to="/memorial/$slug"
             params={{ slug: post.memorial_slug }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs text-primary hover:bg-accent/70"
+            className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1 text-xs text-primary hover:bg-accent/70"
           >
             <Flower2 className="h-3 w-3" /> In memory of {post.memorial_pet_name}
           </Link>
@@ -198,15 +198,15 @@ export function PostCard({ post }: { post: FeedPost }) {
           <GiftKeepsakeDialog
             petName={post.memorial_pet_name ?? undefined}
             source={`gift-post-${post.id}`.slice(0, 80)}
-            trigger={<button type="button" className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs text-primary">🎁 Send a keepsake</button>}
+            trigger={<button type="button" className="ml-2 inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1 text-xs text-primary">🎁 Send a keepsake</button>}
           />
         )}
 
-        <div className="flex items-center gap-3 pt-1">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           <button
             onClick={() => user ? like.mutate() : toast.error("Sign in to send a paw")}
             aria-label="Send a paw"
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${
+            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition ${
               post.liked_by_me
                 ? "bg-terracotta/15 text-terracotta"
                 : "border border-border bg-card text-foreground/80 hover:bg-terracotta/10 hover:text-terracotta"
@@ -217,7 +217,7 @@ export function PostCard({ post }: { post: FeedPost }) {
           </button>
           <button
             onClick={() => setShowComments((s) => !s)}
-            className="flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-foreground/80 transition hover:bg-muted hover:text-foreground"
+            className="flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-sm text-foreground/80 transition hover:bg-muted hover:text-foreground"
           >
             <MessageCircle className="h-4 w-4" />
             {post.comment_count}
@@ -228,7 +228,7 @@ export function PostCard({ post }: { post: FeedPost }) {
                 onClick={quickLight}
                 disabled={candle.isPending}
                 aria-label="Light a candle"
-                className="candle-pulse relative flex items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,var(--cta)_14%,transparent)] px-3 py-1.5 text-sm font-medium text-[var(--cta)] transition hover:bg-[color-mix(in_oklab,var(--cta)_24%,transparent)] active:scale-95"
+                className="relative flex items-center gap-1.5 rounded-md bg-[color-mix(in_oklab,var(--cta)_14%,transparent)] px-3 py-1.5 text-sm font-medium text-[var(--cta)] transition hover:bg-[color-mix(in_oklab,var(--cta)_24%,transparent)] active:scale-95"
               >
                 <span className="inline-flex"><PawLamp size={16} glow={false} /></span>
                 <span key={popKey} className="count-pop tabular-nums">
@@ -257,7 +257,7 @@ export function PostCard({ post }: { post: FeedPost }) {
                 trigger={
                   <button
                     aria-label="Light a candle with a note"
-                    className="ml-1 rounded-full px-2 py-1.5 text-xs text-[var(--cta)] hover:bg-[color-mix(in_oklab,var(--cta)_12%,transparent)]"
+                    className="ml-1 rounded-md px-2 py-1.5 text-xs text-[var(--cta)] hover:bg-[color-mix(in_oklab,var(--cta)_12%,transparent)]"
                   >
                     + note
                   </button>
@@ -267,19 +267,19 @@ export function PostCard({ post }: { post: FeedPost }) {
           ) : (
             <span
               aria-label="Candles burning"
-              className="flex items-center gap-1.5 rounded-full bg-muted/60 px-3 py-1.5 text-sm text-muted-foreground"
+              className="flex items-center gap-1.5 rounded-md bg-muted/60 px-3 py-1.5 text-sm text-muted-foreground"
             >
               <PawLamp size={14} glow={false} />
               0 burning
             </span>
           )}
 
-          <div className="ml-auto flex gap-1 text-base" aria-label="React">
+          <div className="flex w-full flex-wrap gap-1 border-t border-border pt-2 text-base sm:ml-auto sm:w-auto sm:border-0 sm:pt-0" aria-label="React">
             {["🐾", "🦴", "❤️", "🐶", "🐱"].map((e) => (
               <button
                 key={e}
                 onClick={() => user ? like.mutate() : toast.error("Sign in to react")}
-                className="rounded-full px-1.5 py-0.5 transition hover:bg-cream/80"
+                className="rounded-md px-1.5 py-0.5 transition hover:bg-muted"
                 aria-label={`React ${e}`}
               >
                 {e}

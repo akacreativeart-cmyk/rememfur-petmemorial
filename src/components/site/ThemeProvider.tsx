@@ -10,11 +10,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let saved: string | null = null;
     try { saved = localStorage.getItem("rememfur:theme"); } catch { /* Storage can be unavailable. */ }
-    setTheme(saved === "light" ? "light" : "dark");
+    setTheme(saved === "dark" ? "dark" : "light");
   }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
-    document.documentElement.classList.toggle("galaxy-mode", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
   }, [theme]);
   const toggle = () => {
     const next = theme === "dark" ? "light" : "dark";

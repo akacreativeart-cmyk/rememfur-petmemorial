@@ -174,8 +174,8 @@ function MemorialPage() {
     <div className="min-h-screen bg-background paper-grain">
       <SiteHeader />
       <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
-        <div className="overflow-hidden rounded-[2rem] border border-border/60 soft-shadow">
-          <div className="relative">
+        <div className="overflow-hidden rounded-lg border border-border">
+          <div className="dark-scene relative">
             {hero ? (
               <img src={hero} alt={m.pet_name} className="h-[420px] w-full object-cover md:h-[520px]" />
             ) : (
@@ -190,9 +190,9 @@ function MemorialPage() {
                 <div className="mt-1 text-sm text-white/70">{years || "Forever loved"}</div>
                 {m.epitaph && <p className="mt-3 max-w-xl font-display text-xl italic text-white/80">"{m.epitaph}"</p>}
               </div>
-              <div className="flex items-center gap-4 text-sm text-white/80">
+              <div className="flex flex-wrap items-center gap-3 text-sm text-white/80">
                 <div className="flex items-center gap-1.5"><PawLamp size={16} /> {current.candles.length} candles</div>
-                <div className="flex items-center gap-1"><MessageCircle className="h-4 w-4 text-amber-200" /> {current.messages.length} messages</div>
+                <div className="flex items-center gap-1"><MessageCircle className="h-4 w-4 text-primary" /> {current.messages.length} messages</div>
                 <Button variant="outline" size="sm" onClick={share} className="rounded-full border-white/15 bg-white/10">
                   <Share2 className="mr-1.5 h-3.5 w-3.5" /> Share
                 </Button>
@@ -209,7 +209,7 @@ function MemorialPage() {
         </div>
 
         {/* Light a candle — prominent, just below the photo */}
-        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-border/60 bg-card p-5 soft-shadow sm:flex-row sm:p-6">
+        <div className="mt-6 flex flex-col items-center justify-between gap-4 rounded-lg border border-border/60 bg-card p-5 sm:flex-row sm:p-6">
           <div className="flex items-center gap-3">
             <div className="flex h-14 w-10 shrink-0 items-center justify-center">
               <PawLamp size={40} />
@@ -235,7 +235,7 @@ function MemorialPage() {
         <div className="mt-10 grid gap-8 md:grid-cols-3">
           <div className="space-y-8 md:col-span-2">
             {m.story && (
-              <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+              <section className="rounded-lg border border-border/60 bg-card p-7">
                 <h2 className="font-display text-2xl text-foreground">About {m.pet_name}</h2>
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-foreground/90">{m.story}</p>
               </section>
@@ -251,7 +251,7 @@ function MemorialPage() {
             />
 
             {isWelcome && (
-              <section className="rounded-3xl border border-[var(--cta)]/30 bg-gradient-to-br from-[#fff8ec] to-card p-7 soft-shadow">
+              <section className="rounded-lg border border-border bg-card p-7">
                 <div className="text-center">
                   <div className="text-[10.5px] uppercase tracking-[0.24em] text-[var(--cta)]">Your keepsake</div>
                   <h2 className="mt-1 font-display text-2xl text-foreground">A photo to hold onto</h2>
@@ -271,7 +271,7 @@ function MemorialPage() {
             )}
 
             {isWelcome && (
-              <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+              <section className="rounded-lg border border-border/60 bg-card p-7">
                 <div className="text-center">
                   <div className="text-[10.5px] uppercase tracking-[0.24em] text-muted-foreground">In their memory</div>
                   <h3 className="mt-1 font-display text-xl text-foreground">Gentle keepsakes, when you're ready</h3>
@@ -303,7 +303,7 @@ function MemorialPage() {
             <ClaimMemorialPanel memorialId={m.id} petName={m.pet_name} hasOwner={!!m.owner_id} />
 
             {photos.length > 0 && (
-              <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+              <section className="rounded-lg border border-border/60 bg-card p-7">
                 <h2 className="font-display text-2xl text-foreground">Gallery</h2>
                 <div className="mt-4 grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-5">
                   {photos.map((p: any) => (
@@ -315,10 +315,10 @@ function MemorialPage() {
 
             <FlowerTributes memorialId={m.id} petName={m.pet_name} />
 
-            <section className="rounded-3xl border border-border/60 bg-card p-7 soft-shadow">
+            <section className="rounded-lg border border-border/60 bg-card p-7">
 
               <h2 className="flex items-center gap-2 font-display text-2xl text-foreground">
-                <MessageCircle className="h-5 w-5 text-amber-200" /> Messages
+                <MessageCircle className="h-5 w-5 text-primary" /> Messages
               </h2>
               {user ? (
                 <div className="mt-4 space-y-2">
@@ -330,12 +330,12 @@ function MemorialPage() {
                   </div>
                 </div>
               ) : (
-                <p className="mt-4 text-sm text-muted-foreground"><Link to="/login" className="text-amber-200 hover:underline">Sign in</Link> to leave a message.</p>
+                <p className="mt-4 text-sm text-muted-foreground"><Link to="/login" className="text-primary hover:underline">Sign in</Link> to leave a message.</p>
               )}
               <ul className="mt-6 space-y-4">
                 {current.messages.length === 0 && <li className="text-sm italic text-muted-foreground">Be the first to leave a kind word.</li>}
                 {current.messages.map((msg: any) => (
-                  <li key={msg.id} className="rounded-2xl bg-white/[0.04] p-4">
+                  <li key={msg.id} className="rounded-md bg-muted/50 p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="text-xs text-muted-foreground">{msg.author_name} · {format(new Date(msg.created_at), "MMM d, yyyy")}</div>
                       <ReportButton contentType="message" contentId={msg.id} label="Report message" />
@@ -349,7 +349,7 @@ function MemorialPage() {
 
           {/* Sidebar */}
           <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-3xl border border-border/60 bg-card p-6 text-center soft-shadow">
+            <div className="rounded-lg border border-border/60 bg-card p-6 text-center">
               <div className="mx-auto flex h-16 w-12 items-center justify-center">
                 <PawLamp size={48} />
               </div>
@@ -380,13 +380,13 @@ function MemorialPage() {
               )}
 
               {canShowFollow && (
-                <div className="mt-4 border-t border-white/10 pt-4">
+                <div className="mt-4 border-t border-border pt-4">
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => followMut.mutate()}
                     disabled={followMut.isPending || followQ.isLoading}
-                    className="w-full rounded-full border-white/15 bg-white/5 text-white hover:bg-white/10"
+                    className="w-full rounded-md border-border bg-background text-foreground hover:bg-muted"
                   >
                     {followQ.data?.following ? (
                       <><UserCheck className="mr-1.5 h-3.5 w-3.5" /> Following</>
@@ -400,7 +400,7 @@ function MemorialPage() {
 
 
             {current.candles.length > 0 && (
-              <div className="rounded-3xl border border-border/60 bg-card p-6 soft-shadow">
+              <div className="rounded-lg border border-border/60 bg-card p-6">
                 <h3 className="font-display text-lg text-foreground">Recent candles</h3>
                 <ul className="mt-3 space-y-3 text-sm">
                   {current.candles.slice(0, 8).map((c: any) => (
@@ -423,9 +423,9 @@ function MemorialPage() {
               </div>
             )}
 
-            <div className="rounded-3xl border border-border/60 bg-card p-6 soft-shadow">
+            <div className="rounded-lg border border-border/60 bg-card p-6">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-accent text-primary">
                   <Gift className="h-4 w-4" />
                 </div>
                 <h3 className="font-display text-lg text-foreground">Memory gifts for {m.pet_name}</h3>

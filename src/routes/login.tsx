@@ -87,20 +87,20 @@ function LoginPage() {
     <div className="warm-platform min-h-screen bg-background paper-grain">
       <SiteHeader />
       <main className="mx-auto grid max-w-5xl gap-10 px-5 py-12 md:grid-cols-2 md:py-20">
-        <div className="hidden overflow-hidden rounded-3xl border border-border/60 soft-shadow md:block">
+        <div className="hidden overflow-hidden rounded-lg border border-border/60 md:block">
           <img src={heroImg} alt="" width={900} height={1100} className="h-full w-full object-cover" />
         </div>
         <div className="flex items-center">
-          <form onSubmit={submit} className="w-full rounded-3xl border border-border/60 bg-card p-8 soft-shadow">
+          <form onSubmit={submit} className="w-full rounded-lg border border-border/60 bg-card p-8">
             <h1 className="font-display text-3xl text-foreground">Welcome back</h1>
             <p className="mt-1 text-sm text-muted-foreground">Sign in to your Rememfur space.</p>
 
             <div className="mt-6 grid gap-2.5">
-              <Button type="button" variant="outline" onClick={google} className="w-full gap-2.5 rounded-full border-ink/15 bg-cream/80 text-foreground hover:bg-cream">
+              <Button type="button" variant="outline" onClick={google} className="w-full gap-2.5">
                 <GoogleLogo />
                 Continue with Google
               </Button>
-              <Button type="button" variant="outline" onClick={apple} className="w-full gap-2.5 rounded-full border-ink/15 bg-cream/80 text-foreground hover:bg-cream">
+              <Button type="button" variant="outline" onClick={apple} className="w-full gap-2.5">
                 <AppleLogo />
                 Continue with Apple
               </Button>
@@ -118,11 +118,11 @@ function LoginPage() {
                 <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
               </div>
             </div>
-            <Button type="submit" disabled={busy} className="mt-5 w-full rounded-full bg-sage-deep text-primary-foreground hover:bg-sage-deep/90">
+            <Button type="submit" disabled={busy} className="mt-5 w-full">
               {busy ? "Signing in…" : "Sign in"}
             </Button>
             <p className="mt-5 text-center text-sm text-muted-foreground">
-              New here? <Link to="/signup" className="text-sage-deep hover:underline">Create an account</Link>
+              New here? <Link to="/signup" className="text-primary hover:underline">Create an account</Link>
             </p>
           </form>
         </div>

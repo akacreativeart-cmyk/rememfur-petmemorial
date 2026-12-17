@@ -83,7 +83,7 @@ function CommunityPage() {
         {user ? (
           <div className="mb-6"><ComposePost /></div>
         ) : (
-          <div className="mb-6 rounded-[18px] border border-border bg-card p-5 text-center soft-shadow">
+          <div className="mb-6 rounded-lg border border-border bg-card p-5 text-center soft-shadow">
             <p className="text-sm text-muted-foreground">Sign in to share memories and join the conversation.</p>
             <div className="mt-3 flex justify-center gap-2">
               <Link to="/login"><Button variant="outline" size="sm">Log in</Button></Link>
@@ -93,16 +93,16 @@ function CommunityPage() {
         )}
 
         {user && (
-          <div className="mb-6 flex gap-2 rounded-full border border-border bg-card p-1 text-sm soft-shadow">
+          <div className="mb-6 flex gap-2 rounded-md border border-border bg-card p-1 text-sm soft-shadow">
             <button
               onClick={() => setScope("all")}
-                className={`flex-1 rounded-full px-4 py-2 transition ${scope === "all" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
+                className={`flex-1 rounded-md px-4 py-2 transition ${scope === "all" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
             >
               For you
             </button>
             <button
               onClick={() => setScope("following")}
-                className={`flex-1 rounded-full px-4 py-2 transition ${scope === "following" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
+                className={`flex-1 rounded-md px-4 py-2 transition ${scope === "following" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent"}`}
             >
               Following
             </button>
@@ -118,7 +118,7 @@ function CommunityPage() {
             </>
           )}
           {!isLoading && posts.length === 0 && (
-            <div className="flex flex-col items-center rounded-[20px] border border-dashed border-primary/25 bg-card/60 p-8 text-center">
+            <div className="flex flex-col items-center rounded-lg border border-dashed border-primary/25 bg-card/60 p-8 text-center">
               <PawLamp size={56} />
               <p className="mt-4 font-display text-xl text-foreground">
                 Be among the first to share a memory
@@ -133,7 +133,7 @@ function CommunityPage() {
                   <PlusCircle className="h-4 w-4" /> Create a post
                 </Link>
                 <Link to="/">
-                  <Button size="sm" variant="outline" className="rounded-full">
+                  <Button size="sm" variant="outline" className="rounded-md">
                     <PawLamp size={15} glow={false} /> Light a candle
                   </Button>
                 </Link>
@@ -149,7 +149,7 @@ function CommunityPage() {
 
           {isFetchingNextPage && (
             <div className="flex items-center justify-center gap-2 py-4">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-sage-deep border-t-transparent" />
+            <div className="h-5 w-5 animate-spin rounded-md border-2 border-sage-deep border-t-transparent" />
               <span className="text-sm text-muted-foreground">Loading more memories&hellip;</span>
             </div>
           )}

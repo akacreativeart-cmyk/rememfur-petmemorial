@@ -103,7 +103,7 @@ export function HomeBanners() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-[1100px] overflow-hidden rounded-[28px] border border-[var(--w-hair)] bg-[var(--w-card,#fff)] soft-shadow">
+      <div className="mx-auto max-w-[1100px] overflow-hidden rounded-lg border border-border bg-card">
         <div className="relative">
           {HOME_BANNERS.map((b, idx) => (
             <div
@@ -155,7 +155,7 @@ export function Polaroid({ src, caption, note, tilt = 0, className = "", candle 
       style={{ transform: `rotate(${tilt * 0.6}deg)` }}
     >
       {/* push pin */}
-      <span aria-hidden className="absolute left-1/2 top-[-9px] z-10 h-5 w-5 -translate-x-1/2 rounded-full shadow-[0_3px_4px_rgba(0,0,0,0.45)]" style={{ background: "radial-gradient(circle at 35% 30%, #f3a3a3, #b3262f 55%, #6e1118)" }} />
+      <span aria-hidden className="absolute left-1/2 top-[-9px] z-10 h-5 w-5 -translate-x-1/2 rounded-full shadow-[0_3px_4px_rgba(0,0,0,0.45)]" style={{ background: "radial-gradient(circle at 35% 30%, var(--night-lavender), var(--lavender) 58%, var(--lavender-deep))" }} />
       <img src={src} alt={caption} loading="lazy" className="aspect-square w-full rounded-[2px] object-cover" />
       <figcaption className="mt-3 text-center leading-tight text-[#2a1e14]">
         <span className="block font-hand text-[26px] -rotate-2" style={{ color: "#1d2a4a" }}>{caption}</span>
@@ -188,25 +188,25 @@ export function PolaroidSky() {
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(11,16,36,0.55),rgba(11,16,36,0.35)_45%,rgba(11,16,36,0.8))]" aria-hidden />
       <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" className="pointer-events-none absolute left-1/2 top-6 h-[220px] w-[220px] -translate-x-1/2 opacity-90 md:h-[300px] md:w-[300px]" aria-hidden>
         {c.lines.map(([a, b], k) => (
-          <line key={k} x1={c.stars[a][0]} y1={c.stars[a][1]} x2={c.stars[b][0]} y2={c.stars[b][1]} stroke="#E8B96D" strokeOpacity="0.55" strokeWidth="0.35" />
+          <line key={k} x1={c.stars[a][0]} y1={c.stars[a][1]} x2={c.stars[b][0]} y2={c.stars[b][1]} stroke="var(--night-lavender)" strokeOpacity="0.55" strokeWidth="0.35" />
         ))}
         {c.stars.map(([x, y, r], k) => (
-          <circle key={k} cx={x} cy={y} r={r * 0.7} fill="#FFF3D6" />
+          <circle key={k} cx={x} cy={y} r={r * 0.7} fill="var(--night-foreground)" />
         ))}
       </svg>
       <div className="relative mx-auto max-w-[1100px] pt-[200px] md:pt-[260px]">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E8B96D]">Tonight: {c.name}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Tonight: {c.name}</p>
         <h2 className="mt-3 font-display text-3xl leading-tight text-[#FBF7F2] md:text-5xl">Their photos, beneath their stars.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-base text-[#E9DED4] md:text-lg">Every memorial keeps its polaroids under the constellation of the season they're remembered in.</p>
+        <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground md:text-lg">Every memorial keeps its polaroids under the constellation of the season they're remembered in.</p>
         <div className="mt-10 grid grid-cols-2 justify-items-center gap-6 md:grid-cols-4">
           {pics.map((p) => (
             <div key={p.caption} className="flex flex-col items-center">
-              <span className="h-8 w-px bg-[#E8B96D]/50" aria-hidden />
+              <span className="h-8 w-px bg-primary/50" aria-hidden />
               <Polaroid src={p.src} caption={p.caption} note={p.note} tilt={p.tilt} className="!w-[150px] md:!w-[200px]" />
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-12 max-w-[720px] overflow-hidden rounded-[18px] border border-[#E8B96D]/30 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
+        <div className="mx-auto mt-12 max-w-[720px] overflow-hidden rounded-[18px] border border-primary/30 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
           <img src={candlesPhoto.url} alt="Three lit memorial candles on a wooden table" loading="lazy" className="h-48 w-full object-cover md:h-64" />
         </div>
       </div>
