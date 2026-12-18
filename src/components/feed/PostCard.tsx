@@ -347,6 +347,7 @@ export function PostCard({ post }: { post: FeedPost }) {
             {user && (
               <div className="flex gap-2">
                 <Textarea
+                  aria-label="Comment on this memory"
                   value={commentBody}
                   onChange={(e) => setCommentBody(e.target.value)}
                   placeholder="Share a kind word…"

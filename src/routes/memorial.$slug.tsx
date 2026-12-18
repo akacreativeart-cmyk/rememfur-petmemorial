@@ -329,7 +329,7 @@ function MemorialContent({ data }: { data: MemorialData }) {
               </h2>
               {user ? (
                 <div className="mt-4 space-y-2">
-                  <Textarea value={body} onChange={(e) => setBody(e.target.value)} placeholder={`Share a memory of ${m.pet_name}…`} rows={3} />
+                  <Textarea aria-label={`Share a memory of ${m.pet_name}`} value={body} onChange={(e) => setBody(e.target.value)} placeholder={`Share a memory of ${m.pet_name}…`} rows={3} />
                   <div className="flex justify-end">
                     <button type="button" onClick={() => body.trim() && msgMut.mutate({ body: body.trim() })} disabled={msgMut.isPending || !body.trim()} className="btn-gold-sm">
                       Share message
@@ -364,7 +364,7 @@ function MemorialContent({ data }: { data: MemorialData }) {
               <p className="mt-1 text-xs text-muted-foreground">Keep their memory shining bright.</p>
               {user ? (
                 <div className="mt-4 space-y-2 text-left">
-                  <Textarea value={candleMsg} onChange={(e) => setCandleMsg(e.target.value)} placeholder="A few words (optional)" rows={2} />
+                  <Textarea aria-label="Candle dedication" value={candleMsg} onChange={(e) => setCandleMsg(e.target.value)} placeholder="A few words (optional)" rows={2} />
                   <button type="button" onClick={() => candleMut.mutate({ message: candleMsg.trim() || undefined })} disabled={candleMut.isPending} className="btn-gold-sm w-full">
                     <Heart className="h-4 w-4 fill-current" /> Light candle
                   </button>

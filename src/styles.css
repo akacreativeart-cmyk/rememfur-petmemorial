@@ -1666,6 +1666,10 @@ p { max-width: 68ch; }
   --w-card-1: var(--card);
   --w-card-2: var(--secondary);
   --w-kind: var(--sage-deep);
+  --paper: #FFFFFF;
+  --paper-subtle: #F4F4F5;
+  --cr: #252526;
+  --cr2: #5C5C60;
   --background: var(--paper);
   --foreground: var(--cr);
   --card: var(--paper);

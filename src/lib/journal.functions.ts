@@ -186,26 +186,38 @@ export const updateJournalEntry = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error) throw new Error(error.message);
     if (!updated) throw new Error("This journal entry is no longer available.");
-    const { data: oldPhotos } = await context.supabase
+    const { data: oldPhotos, error: oldPhotosError } = await context.supabase
       .from("journal_photos")
-      .select("storage_path")
+      .select("id, storage_path")
       .eq("entry_id", id);
-    const { error: deleteError } = await context.supabase.from("journal_photos").delete().eq("entry_id", id);
-    if (deleteError) throw new Error(deleteError.message);
-    if (photos.length) {
-      const { error: photoError } = await context.supabase.from("journal_photos").insert(
-        photos.map((photo, position) => ({
-          entry_id: id,
-          storage_path: photo.path,
-          caption: photo.caption?.trim() || null,
-          position,
-        })),
-      );
-      if (photoError) throw new Error(photoError.message);
+    if (oldPhotosError) throw new Error(oldPhotosError.message);
+
+    // Update retained attachments in place so a failed edit never wipes every photo first.
+    const existingByPath = new Map((oldPhotos ?? []).map((photo) => [photo.storage_path, photo.id]));
+    const retainedIds = new Set<string>();
+    for (const [position, photo] of photos.entries()) {
+      const existingId = existingByPath.get(photo.path);
+      const values = { caption: photo.caption?.trim() || null, position };
+      const result = existingId
+        ? await context.supabase.from("journal_photos").update(values).eq("id", existingId).eq("entry_id", id)
+        : await context.supabase.from("journal_photos").insert({
+            entry_id: id,
+            storage_path: photo.path,
+            ...values,
+          });
+      if (result.error) throw new Error(result.error.message);
+      if (existingId) retainedIds.add(existingId);
     }
-    const nextPaths = new Set(photos.map((photo) => photo.path));
-    const removed = (oldPhotos ?? []).map((photo) => photo.storage_path).filter((path) => !nextPaths.has(path));
-    if (removed.length) await context.supabase.storage.from("journal-media").remove(removed);
+
+    const removedRows = (oldPhotos ?? []).filter((photo) => !retainedIds.has(photo.id));
+    if (removedRows.length) {
+      const { error: deleteError } = await context.supabase
+        .from("journal_photos")
+        .delete()
+        .in("id", removedRows.map((photo) => photo.id));
+      if (deleteError) throw new Error(deleteError.message);
+      await context.supabase.storage.from("journal-media").remove(removedRows.map((photo) => photo.storage_path));
+    }
     return { ok: true };
   });
 

@@ -147,8 +147,9 @@ export function CandleDialog({ target, trigger, onLit }: Props) {
             {user ? (
               <>
                 <div>
-                  <label className="text-xs uppercase tracking-wider text-muted-foreground">Your name</label>
+                  <label htmlFor="candle-name" className="text-xs uppercase tracking-wider text-muted-foreground">Your name</label>
                   <Input
+                    id="candle-name"
                     value={name || user?.user_metadata?.display_name || ""}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="A friend"
@@ -156,8 +157,9 @@ export function CandleDialog({ target, trigger, onLit }: Props) {
                   />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-wider text-muted-foreground">A few words (optional)</label>
+                  <label htmlFor="candle-dedication" className="text-xs uppercase tracking-wider text-muted-foreground">A few words (optional)</label>
                   <Textarea
+                    id="candle-dedication"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder={"thinking of you\nthank you for everything"}

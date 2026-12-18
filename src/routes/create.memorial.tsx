@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { cloneElement, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 import { MultiPhotoUpload } from "@/components/site/MultiPhotoUpload";
 import { useServerFn } from "@tanstack/react-start";
@@ -34,7 +34,14 @@ import {
 
 export const Route = createFileRoute("/create/memorial")({
   component: CreatePage,
-  head: () => ({ meta: [{ title: "Write a memorial — Rememfur" }] }),
+  head: () => ({ meta: [
+    { title: "Write a memorial — Rememfur" },
+    { name: "description", content: "Create a public or private pet memorial with their story, dates and photographs." },
+    { property: "og:title", content: "Write a memorial — Rememfur" },
+    { property: "og:description", content: "Create a gentle pet memorial, one step at a time." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
 });
 
 /* ─────────────────────────── constants ─────────────────────────── */
@@ -641,9 +648,7 @@ function StepPhoto({
       />
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <button
-          type="button"
-          onClick={onPickClick}
+        <div
           className={`group flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed p-8 transition ${
             heroPreviewUrl
               ? "border-[var(--cta)]/60 bg-[var(--cta)]/5"
@@ -652,24 +657,24 @@ function StepPhoto({
         >
           {heroPreviewUrl ? (
             <>
-              <img src={heroPreviewUrl} alt="" className="h-40 w-40 rounded-2xl object-cover shadow-md" />
+              <button type="button" onClick={onPickClick} className="rounded-2xl focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring" aria-label="Replace portrait photo">
+                <img src={heroPreviewUrl} alt="Current portrait" className="h-40 w-40 rounded-2xl object-cover shadow-md" />
+              </button>
               <div className="flex gap-2 pt-2">
-                <span className="btn-quiet text-[11px]">Replace</span>
-                <button type="button" onClick={(e) => { e.stopPropagation(); onRecrop(); }} className="btn-quiet text-[11px]">
+                <button type="button" onClick={onPickClick} className="btn-quiet text-[11px]">Replace</button>
+                <button type="button" onClick={onRecrop} className="btn-quiet text-[11px]">
                   Reposition
                 </button>
               </div>
             </>
           ) : (
-            <>
+            <button type="button" onClick={onPickClick} className="flex flex-col items-center gap-3 rounded-lg p-3 text-center focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring">
               <Upload className="h-8 w-8 text-muted-foreground group-hover:text-[var(--cta)]" />
-              <div className="text-center">
-                <div className="font-medium">Upload a photo</div>
-                <div className="text-xs text-muted-foreground">JPG or PNG · you can crop next</div>
-              </div>
-            </>
+              <span className="font-medium">Upload a photo</span>
+              <span className="text-xs text-muted-foreground">JPG or PNG · you can crop next</span>
+            </button>
           )}
-        </button>
+        </div>
 
         <button
           type="button"
@@ -722,7 +727,9 @@ function StepMessage({
         A short message — an epitaph, a private joke, one true sentence.
         {petName ? ` We'll write it about ${petName}, not "it".` : ""}
       </p>
+      <Label htmlFor="memorial-message">Your message</Label>
       <Textarea
+        id="memorial-message"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         rows={5}
@@ -800,15 +807,17 @@ function StepPreview({
 
 function Field({
   label, hint, required, children,
-}: { label: string; hint?: string; required?: boolean; children: React.ReactNode }) {
+}: { label: string; hint?: string; required?: boolean; children: React.ReactElement<{ id?: string; "aria-labelledby"?: string }> }) {
+  const controlId = useId();
+  const labelId = `${controlId}-label`;
   return (
     <div className="space-y-1.5">
-      <Label className="flex items-center gap-2 text-[13px] font-medium">
+      <Label id={labelId} htmlFor={controlId} className="flex items-center gap-2 text-[13px] font-medium">
         {label}
         {required && <span className="text-[10px] uppercase tracking-wider text-[var(--cta)]">required</span>}
         {hint && <span className="text-[11px] font-normal text-muted-foreground">{hint}</span>}
       </Label>
-      {children}
+      {cloneElement(children, { id: children.props.id ?? controlId, "aria-labelledby": labelId })}
     </div>
   );
 }

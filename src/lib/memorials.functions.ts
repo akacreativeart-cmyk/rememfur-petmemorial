@@ -321,11 +321,14 @@ export const updateMemorialPhoto = createServerFn({ method: "POST" })
     position: z.number().int().min(0).max(1000),
   }).parse(input))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
+    const { data: updated, error } = await context.supabase
       .from("memorial_photos")
       .update({ caption: data.caption?.trim() || null, position: data.position, updated_at: new Date().toISOString() })
-      .eq("id", data.photo_id);
+      .eq("id", data.photo_id)
+      .select("id")
+      .maybeSingle();
     if (error) throw new Error(error.message);
+    if (!updated) throw new Error("This photo could not be updated.");
     return { ok: true };
   });
 

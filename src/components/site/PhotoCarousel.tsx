@@ -96,10 +96,12 @@ export function PhotoCarousel({
             type="button"
             aria-label={`Go to photo ${i + 1}`}
             onClick={() => go(i)}
-            className={`h-8 w-8 rounded-full p-3 transition-all duration-500 ${
-              i === index ? "bg-white" : "bg-white/55"
+            className={`flex h-11 w-8 items-center justify-center rounded-full transition-colors duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white ${
+              i === index ? "text-white" : "text-white/55 hover:text-white"
             }`}
-          />
+          >
+            <span className="h-1.5 w-full rounded-full bg-current" />
+          </button>
         ))}
       </div>
       <div className="absolute right-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[11px] text-white">

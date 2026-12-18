@@ -91,7 +91,9 @@ function CreatePostPage() {
       </div>
 
       <div className="mt-6 space-y-4 rounded-lg border border-border/60 bg-card p-5 soft-shadow">
+        <Label htmlFor="community-post-caption">Your memory</Label>
         <Textarea
+          id="community-post-caption"
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
           rows={6}

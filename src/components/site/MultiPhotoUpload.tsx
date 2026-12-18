@@ -77,17 +77,17 @@ export function MultiPhotoUpload({
               type="button"
               aria-label="Remove photo"
               onClick={() => onChange(value.filter((_, k) => k !== i))}
-              className="absolute right-1 top-1 rounded-full bg-black/55 p-1 text-white"
+              className="absolute right-0.5 top-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white"
             >
-              <X className="h-3 w-3" />
+              <X className="h-4 w-4" />
             </button>
-            <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/40 opacity-0 transition group-hover:opacity-100">
-              <button type="button" aria-label="Move left" onClick={() => move(i, -1)} className="p-1 text-white">
-                <ArrowLeft className="h-3 w-3" />
+            <div className="absolute inset-x-0 bottom-0 flex justify-between bg-black/50 opacity-100 transition md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
+              <button type="button" aria-label="Move left" onClick={() => move(i, -1)} className="flex h-8 w-8 items-center justify-center text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white">
+                <ArrowLeft className="h-4 w-4" />
               </button>
-              <span className="py-1 text-[10px] text-white">{i + 1}</span>
-              <button type="button" aria-label="Move right" onClick={() => move(i, 1)} className="p-1 text-white">
-                <ArrowRight className="h-3 w-3" />
+              <span className="py-2 text-[10px] text-white">{i + 1}</span>
+              <button type="button" aria-label="Move right" onClick={() => move(i, 1)} className="flex h-8 w-8 items-center justify-center text-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white">
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
